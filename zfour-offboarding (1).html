@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zfour HRMS — Offboarding</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#000;--near-black:#111;--dark:#1a1a1a;
+  --g900:#111827;--g800:#1f2937;--g700:#374151;--g600:#4b5563;
+  --g500:#6b7280;--g400:#9ca3af;--g300:#d1d5db;--g200:#e5e7eb;
+  --g100:#f3f4f6;--g50:#f9fafb;--white:#fff;
+  --blue:#2563eb;--blue-l:#eff6ff;
+  --green:#059669;--green-l:#ecfdf5;
+  --amber:#d97706;--amber-l:#fffbeb;
+  --red:#dc2626;--red-l:#fef2f2;
+  --purple:#7c3aed;--purple-l:#f5f3ff;
+  --sw:240px;--th:60px;
+  --r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shm:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
+  --shl:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05);
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;
+}
+body{font-family:var(--font);background:#EEF3FC;color:var(--g900);display:flex;min-height:100vh;font-size:14px;line-height:1.5;}
+
+/* SIDEBAR — Zfour brand electric blue, Apple-refined floating pill nav */
+.sb{
+  width:var(--sw);
+  background:linear-gradient(160deg, #1E74F0 0%, #0E50C8 100%);
+  height:100vh;
+  position:fixed;
+  top:0;left:0;
+  display:flex;flex-direction:column;
+  z-index:100;overflow-y:auto;
+  box-shadow:2px 0 24px rgba(14,80,200,.22);
+}
+
+/* Signature: Zfour blue shimmer crown — exact logo highlight */
+.sb::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,.25) 20%,
+    rgba(255,255,255,.85) 50%,
+    rgba(255,255,255,.25) 80%,
+    transparent 100%
+  );
+  z-index:1;
+}
+
+.sb-logo{padding:26px 18px 20px;border-bottom:1px solid rgba(255,255,255,.1);position:relative;z-index:2;}
+.sb-logo .l1{font-size:20px;font-weight:900;color:#FFFFFF;letter-spacing:-0.8px;}
+.sb-logo .l1 span{font-weight:200;color:rgba(180,210,255,.75);}
+.sb-logo .l2{font-size:9.5px;color:rgba(180,210,255,.45);margin-top:3px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;}
+
+.sb-sec{padding:16px 0 4px;}
+.sb-lbl{font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:rgba(180,210,255,.32);padding:0 18px;margin-bottom:3px;}
+
+/* Floating pill nav on Zfour blue */
+.nav{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;
+  margin:1px 8px;
+  color:rgba(210,228,255,.65);
+  cursor:pointer;
+  transition:background .12s,color .12s;
+  font-size:12.5px;font-weight:500;
+  border-radius:8px;
+  user-select:none;
+  border-left:none;
+}
+.nav:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.95);}
+.nav.on{background:rgba(255,255,255,.2);color:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.nav.on svg{opacity:1;}
+.nav svg{width:14px;height:14px;flex-shrink:0;opacity:.5;transition:opacity .12s;}
+
+.nb{margin-left:auto;background:rgba(255,70,70,.9);color:white;font-size:9px;font-weight:800;padding:1px 5px;border-radius:9px;min-width:17px;text-align:center;line-height:1.6;}
+.nb.y{background:rgba(255,168,40,.95);}
+
+.sb-user{
+  padding:14px 16px;
+  margin-top:auto;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;gap:9px;
+}
+.sb-av{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;color:white;flex-shrink:0;
+}
+.sb-ui .sn{font-size:12px;font-weight:700;color:rgba(255,255,255,.9);}
+.sb-ui .sr{font-size:10px;color:rgba(180,210,255,.42);margin-top:1px;}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+
+/* TOPBAR */
+.tb{height:var(--th);background:#FFFFFF;border-bottom:1px solid rgba(0,0,0,.07);display:flex;align-items:center;padding:0 28px;position:sticky;top:0;z-index:50;gap:14px;}
+.bc{display:flex;align-items:center;gap:6px;flex:1;}
+.bc span{font-size:12.5px;color:#7FA8D8;}
+.bc .bca{color:#1A1A1A;font-weight:700;}
+.bc .bcs{color:#C8DCF5;font-size:11px;}
+.tb-r{display:flex;align-items:center;gap:10px;}
+.bell{position:relative;cursor:pointer;padding:6px;color:#7FA8D8;}
+.bell svg{width:18px;height:18px;}
+.bellct{position:absolute;top:1px;right:1px;background:var(--red);color:white;font-size:8px;font-weight:800;padding:1px 3px;border-radius:7px;min-width:14px;text-align:center;}
+.uav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1E74F0,#0E50C8);color:#FFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--rs);font-size:12.5px;font-weight:700;cursor:pointer;border:none;transition:all .15s;font-family:var(--font);white-space:nowrap;text-decoration:none;}
+.btn-p{background:linear-gradient(135deg,#1E74F0 0%,#0E50C8 100%);color:var(--white);}
+.btn-p:hover{background:linear-gradient(135deg,#2880FF 0%,#1460D8 100%);}
+.btn-s{background:var(--white);color:var(--g700);border:1.5px solid var(--g200);}
+.btn-s:hover{background:var(--g50);border-color:var(--g300);}
+.btn-d{background:var(--red);color:var(--white);}
+.btn-d:hover{opacity:.88;}
+.btn-g{background:transparent;color:var(--g600);border:none;}
+.btn-g:hover{background:var(--g100);}
+.btn-sm{padding:5px 11px;font-size:11.5px;}
+
+/* CONTENT */
+.con{padding:28px 32px;flex:1;}
+
+/* PAGE HEADER */
+.ph{margin-bottom:24px;}
+.pt{font-size:25px;font-weight:900;letter-spacing:-0.6px;color:var(--g900);}
+.ps{font-size:13px;color:var(--g500);margin-top:3px;}
+
+/* CARDS */
+.card{background:#FFFFFF;border-radius:var(--r);border:1px solid rgba(0,0,0,.07);overflow:hidden;}
+.ch{padding:16px 20px;border-bottom:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.ct{font-size:14px;font-weight:800;color:var(--g900);}
+.cb{padding:20px;}
+
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:24px;}
+.mt{background:#FFFFFF;border-radius:var(--r);padding:18px;cursor:pointer;transition:all .2s;border:1px solid rgba(0,0,0,.06);}
+.mt:hover{transform:translateY(-2px);box-shadow:var(--shm);}
+.mt .ml{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--g500);margin-bottom:6px;}
+.mt .mv{font-size:26px;font-weight:900;letter-spacing:-1px;color:var(--g900);}
+.mt .mc{font-size:11px;color:var(--g400);margin-top:3px;}
+.mt.blue{border-top:3px solid var(--blue);}
+.mt.org{border-top:3px solid var(--amber);}
+.mt.red{border-top:3px solid var(--red);}
+.mt.grn{border-top:3px solid var(--green);}
+.mt.prp{border-top:3px solid var(--purple);}
+.mt.blk{border-top:3px solid var(--g900);}
+
+/* TABLE */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--g500);padding:10px 14px;border-bottom:1.5px solid var(--g100);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--g50);transition:background .1s;cursor:pointer;}
+tbody tr:hover{background:var(--g50);}
+tbody td{padding:13px 14px;font-size:13px;color:var(--g700);vertical-align:middle;}
+tbody tr:last-child{border-bottom:none;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap;}
+.bb{background:var(--blue-l);color:var(--blue);}
+.bg{background:var(--green-l);color:var(--green);}
+.ba{background:var(--amber-l);color:var(--amber);}
+.br{background:var(--red-l);color:var(--red);}
+.bgr{background:var(--g100);color:var(--g600);}
+.bp{background:var(--purple-l);color:var(--purple);}
+.bk{background:var(--g900);color:var(--white);}
+
+/* PROGRESS */
+.pb{height:5px;background:var(--g100);border-radius:3px;overflow:hidden;}
+.pf{height:100%;border-radius:3px;transition:width .3s;}
+.pf.blue{background:var(--blue);}
+.pf.green{background:var(--green);}
+.pf.amber{background:var(--amber);}
+.pf.red{background:var(--red);}
+
+/* EMPLOYEE CELL */
+.ec{display:flex;align-items:center;gap:10px;}
+.ea{width:34px;height:34px;border-radius:50%;background:var(--g200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--g600);flex-shrink:0;}
+.ei .en{font-size:13px;font-weight:700;color:var(--g900);}
+.ei .eid{font-size:11px;color:var(--g400);margin-top:1px;}
+
+/* VIEWS */
+.view{display:none;}.view.on{display:block;animation:fi .2s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--g100);margin-bottom:20px;overflow-x:auto;}
+.tab{padding:9px 16px;font-size:12.5px;font-weight:700;color:var(--g500);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;white-space:nowrap;user-select:none;}
+.tab:hover{color:var(--g800);}
+.tab.on{color:var(--g900);border-bottom-color:var(--g900);}
+.tc{display:none;}.tc.on{display:block;animation:fi .15s ease;}
+
+/* PIPELINE */
+.pipe{display:flex;align-items:center;margin-bottom:24px;background:var(--white);border-radius:var(--r);border:1.5px solid var(--g100);padding:16px 20px;}
+.ps2{flex:1;text-align:center;position:relative;cursor:pointer;}
+.ps2::after{content:'';position:absolute;top:13px;right:-50%;width:100%;height:2px;background:var(--g200);z-index:0;}
+.ps2:last-child::after{display:none;}
+.sd{width:26px;height:26px;border-radius:50%;background:var(--g200);margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;position:relative;z-index:1;transition:all .2s;}
+.ps2.done .sd{background:var(--green);color:white;}
+.ps2.active .sd{background:var(--black);color:white;box-shadow:0 0 0 3px rgba(0,0,0,.1);}
+.ps2.done::after{background:var(--green);}
+.sl{font-size:10.5px;font-weight:600;color:var(--g400);}
+.ps2.active .sl{color:var(--g900);font-weight:800;}
+.ps2.done .sl{color:var(--green);}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.fw{grid-column:1/-1;}
+label{font-size:11.5px;font-weight:700;color:var(--g700);}
+label .req{color:var(--red);margin-left:2px;}
+input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--g200);border-radius:var(--rs);font-size:13px;color:var(--g900);background:var(--white);transition:border-color .15s;font-family:var(--font);}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g900);}
+textarea{resize:vertical;min-height:72px;}
+.fh{font-size:11px;color:var(--g400);}
+.fsect{margin-bottom:22px;}
+.fsect-t{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--g500);padding:6px 0;border-bottom:1px solid var(--g100);margin-bottom:14px;}
+.tog{display:flex;gap:6px;}
+.tgo{flex:1;padding:9px;border:1.5px solid var(--g200);border-radius:var(--rs);text-align:center;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--g600);}
+.tgo.on{border-color:var(--g900);background:var(--g900);color:var(--white);}
+
+/* INFO GRID */
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.ig.c2{grid-template-columns:1fr 1fr;}
+.ig.c3{grid-template-columns:1fr 1fr 1fr;}
+.ii{padding:13px;background:var(--g50);border-radius:var(--rs);}
+.il{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g400);margin-bottom:3px;}
+.iv{font-size:13.5px;font-weight:700;color:var(--g900);}
+
+/* ALERTS */
+.al{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--rs);font-size:12.5px;margin-bottom:14px;}
+.al-w{background:var(--amber-l);color:var(--amber);border:1px solid rgba(217,119,6,.2);}
+.al-e{background:var(--red-l);color:var(--red);border:1px solid rgba(220,38,38,.2);}
+.al-s{background:var(--green-l);color:var(--green);border:1px solid rgba(5,150,105,.2);}
+.al-i{background:var(--blue-l);color:var(--blue);border:1px solid rgba(37,99,235,.2);}
+.al strong{display:block;margin-bottom:2px;}
+
+/* CHECKLIST */
+.cli{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--g50);cursor:pointer;transition:background .1s;}
+.cli:hover{background:var(--g50);}
+.cli:last-child{border-bottom:none;}
+.cc{width:19px;height:19px;border-radius:50%;border:2px solid var(--g300);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+.cc.done{background:var(--green);border-color:var(--green);}
+.cc.ov{border-color:var(--red);}
+.cc.ip{border-color:var(--amber);}
+
+/* CLEARANCE */
+.clg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.clc{border:1.5px solid var(--g100);border-radius:var(--rs);padding:14px;cursor:pointer;transition:all .15s;}
+.clc:hover{border-color:var(--g300);box-shadow:var(--sh);}
+.clc.cl{border-color:var(--green);background:var(--green-l);}
+.clc.pe{border-color:var(--amber);background:var(--amber-l);}
+.clc.ov2{border-color:var(--red);background:var(--red-l);}
+.cld{font-size:13px;font-weight:800;color:var(--g900);margin-bottom:3px;}
+.clo{font-size:11px;color:var(--g500);margin-bottom:8px;}
+
+/* F&F */
+.ffl{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--g50);cursor:pointer;transition:background .1s;}
+.ffl:hover{background:var(--g50);}
+.ffln{font-size:13px;color:var(--g700);display:flex;align-items:center;gap:5px;}
+.ffla{font-size:13px;font-weight:700;color:var(--g900);}
+.ffla.ded{color:var(--red);}
+.fftot{display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--g900);border-radius:var(--rs);margin-top:10px;}
+.fftl{font-size:13.5px;font-weight:800;color:var(--white);}
+.ffta{font-size:20px;font-weight:900;color:var(--white);letter-spacing:-.5px;}
+.ffsect{margin-bottom:18px;}
+.ffst{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--g500);padding:7px 14px;background:var(--g50);border-radius:6px;margin-bottom:6px;}
+
+/* DOCS */
+.di{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--g100);border-radius:var(--rs);cursor:pointer;transition:all .15s;margin-bottom:8px;}
+.di:hover{border-color:var(--g300);background:var(--g50);}
+.dic{width:34px;height:34px;background:var(--g100);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.din{font-size:13px;font-weight:700;color:var(--g900);}
+.dim{font-size:11px;color:var(--g400);margin-top:1px;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:22px;}
+.tl::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:1.5px;background:var(--g200);}
+.tli{position:relative;padding-bottom:18px;}
+.tld{width:11px;height:11px;border-radius:50%;background:var(--g400);position:absolute;left:-17px;top:4px;}
+.tld.g{background:var(--green);}
+.tld.b{background:var(--blue);}
+.tld.a{background:var(--amber);}
+.tld.r{background:var(--red);}
+.tld.k{background:var(--black);}
+.tlt{font-size:10.5px;color:var(--g400);margin-bottom:1px;}
+.tlx{font-size:12.5px;color:var(--g700);}
+.tly{font-size:10.5px;color:var(--g400);margin-top:1px;}
+
+/* SLA */
+.sla{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;}
+.slad{width:7px;height:7px;border-radius:50%;}
+.sla.h{color:var(--green);}.sla.h .slad{background:var(--green);}
+.sla.w{color:var(--amber);}.sla.w .slad{background:var(--amber);}
+.sla.b{color:var(--red);}.sla.b .slad{background:var(--red);}
+
+/* TOGGLE SWITCH */
+.ts{position:relative;width:38px;height:21px;flex-shrink:0;}
+.ts input{opacity:0;width:0;height:0;}
+.tsl{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--g300);border-radius:21px;transition:.2s;}
+.tsl:before{content:'';position:absolute;width:15px;height:15px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.2s;}
+input:checked+.tsl{background:var(--green);}
+input:checked+.tsl:before{transform:translateX(17px);}
+
+/* CASE STATUS BAR */
+.csb{background:var(--g900);color:var(--white);padding:12px 20px;display:flex;align-items:center;gap:20px;border-radius:var(--r);margin-bottom:18px;flex-wrap:wrap;}
+.csbi{display:flex;flex-direction:column;}
+.csbl{font-size:9.5px;opacity:.45;text-transform:uppercase;letter-spacing:.6px;}
+.csbv{font-size:13.5px;font-weight:800;}
+.csbdiv{width:1px;height:28px;background:rgba(255,255,255,.12);}
+
+/* QUICK ACTIONS */
+.qa{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.qab{display:flex;align-items:center;gap:5px;padding:7px 13px;border:1.5px solid var(--g200);border-radius:18px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;background:var(--white);color:var(--g700);}
+.qab:hover{border-color:var(--g900);background:var(--g900);color:var(--white);}
+
+/* STATS ROW */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.sb2{text-align:center;padding:18px;background:var(--white);border-radius:var(--r);border:1.5px solid var(--g100);cursor:pointer;transition:all .15s;}
+.sb2:hover{box-shadow:var(--shm);}
+.sn{font-size:30px;font-weight:900;letter-spacing:-1px;color:var(--g900);}
+.sl2{font-size:11.5px;color:var(--g500);margin-top:3px;}
+
+/* MODAL */
+.mo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.mo.on{display:flex;}
+.md{background:var(--white);border-radius:var(--r);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);}
+.mdh{padding:22px 22px 0;display:flex;align-items:center;justify-content:space-between;}
+.mdt{font-size:17px;font-weight:900;color:var(--g900);letter-spacing:-.3px;}
+.mdc{width:26px;height:26px;border-radius:50%;background:var(--g100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--g600);}
+.mdb{padding:18px 22px 22px;}
+
+/* ESS */
+.ess{max-width:660px;margin:0 auto;}
+.essh{background:linear-gradient(135deg,#000 0%,#1a1a1a 100%);color:white;border-radius:var(--r);padding:26px;margin-bottom:20px;}
+.essc{background:var(--white);border-radius:var(--r);border:1.5px solid var(--g100);padding:18px;margin-bottom:14px;cursor:pointer;transition:all .15s;}
+.essc:hover{border-color:var(--g300);box-shadow:var(--sh);}
+
+/* 2-COL 3-COL */
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.ab{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;}
+.abl{display:flex;align-items:center;gap:8px;}
+.fc{display:flex;align-items:center;gap:5px;padding:5px 11px;border:1.5px solid var(--g200);border-radius:18px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--g600);background:var(--white);}
+.fc:hover,.fc.on{border-color:var(--g900);background:var(--g900);color:var(--white);}
+
+/* SETTING ROW */
+.setr{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--g100);}
+.setrl .setl{font-size:13.5px;font-weight:700;color:var(--g900);}
+.setrl .setd{font-size:11.5px;color:var(--g400);margin-top:1px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--g200);border-radius:2px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* FF DRILLDOWN */
+.ffd{background:var(--g50);padding:8px 14px;font-size:11px;color:var(--g500);display:none;border-left:3px solid var(--blue-l);margin-bottom:2px;}
+
+/* CHART BARS */
+.barwrap{display:flex;align-items:flex-end;gap:8px;height:110px;padding-bottom:6px;border-bottom:1px solid var(--g100);}
+.barcol{display:flex;flex-direction:column;align-items:center;flex:1;gap:3px;}
+.bar{width:100%;border-radius:3px 3px 0 0;}
+.barl{font-size:9.5px;color:var(--g400);}
+
+/* NOTIFICATION BANNER */
+.nb2{background:var(--amber-l);border:1px solid rgba(217,119,6,.25);border-radius:var(--rs);padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:12.5px;color:var(--amber);}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut{width:90px;height:90px;border-radius:50%;background:conic-gradient(var(--green) 0% 60%,var(--red) 60% 83%,var(--amber) 83% 100%);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+.donut::after{content:'';width:54px;height:54px;border-radius:50%;background:white;position:absolute;}
+.dleg{display:flex;flex-direction:column;gap:5px;}
+.dli{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g600);}
+.dld{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+/* ACTION BAR */
+.act{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap;}
+.actl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="sb">
+  <div class="sb-logo">
+    <div class="l1">Z<span>four</span></div>
+    <div class="l2">HRMS · Offboarding</div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Overview</div>
+    <div class="nav on" data-view="dash" onclick="go('dash',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Dashboard <span class="nb">12</span>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Exit Management</div>
+    <div class="nav" data-view="init" onclick="go('init',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Initiate Exit
+    </div>
+    <div class="nav" data-view="rec" onclick="go('rec',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      Exit Records <span class="nb y">7</span>
+    </div>
+    <div class="nav" data-view="appr" onclick="go('appr',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      Approvals <span class="nb">3</span>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Process</div>
+    <div class="nav" data-view="tasks" onclick="go('tasks',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Tasks
+    </div>
+    <div class="nav" data-view="clear" onclick="go('clear',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Clearance
+    </div>
+    <div class="nav" data-view="assets" onclick="go('assets',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4m0 0h18"/></svg>
+      Assets
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Special Cases</div>
+    <div class="nav" data-view="absc" onclick="go('absc',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      Absconding <span class="nb">2</span>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Finance & Docs</div>
+    <div class="nav" data-view="ff" onclick="go('ff',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      F&amp;F Settlement
+    </div>
+    <div class="nav" data-view="docs" onclick="go('docs',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+      Documents
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Self-Service</div>
+    <div class="nav" data-view="ess" onclick="go('ess',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      Employee Portal
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Insights</div>
+    <div class="nav" data-view="rep" onclick="go('rep',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      Reports
+    </div>
+    <div class="nav" data-view="cfg" onclick="go('cfg',this)">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Configuration
+    </div>
+  </div>
+
+  <div class="sb-user">
+    <div class="sb-av">NK</div>
+    <div class="sb-ui"><div class="sn">Neha Kapoor</div><div class="sr">HR Executive</div></div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+<div class="tb">
+  <div class="bc">
+    <span>Zfour HRMS</span>
+    <span class="bcs">›</span>
+    <span class="bca" id="bca">Offboarding Dashboard</span>
+  </div>
+  <div class="tb-r">
+    <div class="bell" onclick="go('appr',document.querySelector('[data-view=appr]'))">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      <span class="bellct">8</span>
+    </div>
+    <button class="btn btn-p" onclick="go('init',document.querySelector('[data-view=init]'))">+ Initiate Exit</button>
+    <div class="uav">NK</div>
+  </div>
+</div>
+
+<div class="con">
+
+<!-- ═══════ VIEW: DASHBOARD ═══════ -->
+<div id="v-dash" class="view on">
+  <div class="ph">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div><div class="pt">Offboarding</div><div class="ps">Sunday, 28 Jun 2026 · 12 active exits · 3 pending your action</div></div>
+      <div style="display:flex;gap:8px;"><button class="btn btn-s btn-sm">Export</button><button class="btn btn-s btn-sm">📊 Reports</button></div>
+    </div>
+  </div>
+
+  <div class="mg">
+    <div class="mt blue" onclick="go('rec',document.querySelector('[data-view=rec]'))"><div class="ml">Active Exits</div><div class="mv">12</div><div class="mc">↑ 3 this week</div></div>
+    <div class="mt org" onclick="go('appr',document.querySelector('[data-view=appr]'))"><div class="ml">Pending Approvals</div><div class="mv">3</div><div class="mc">⏱ Oldest: 2 days</div></div>
+    <div class="mt red" onclick="go('ff',document.querySelector('[data-view=ff]'))"><div class="ml">F&amp;F Pending</div><div class="mv">5</div><div class="mc">⚠ 2 overdue</div></div>
+    <div class="mt org" onclick="go('clear',document.querySelector('[data-view=clear]'))"><div class="ml">Clearance Blocks</div><div class="mv">4</div><div class="mc">IT: 2, Finance: 2</div></div>
+    <div class="mt blk" onclick="go('rep',document.querySelector('[data-view=rep]'))"><div class="ml">Exits This Month</div><div class="mv">18</div><div class="mc">Jun 2026</div></div>
+    <div class="mt red" onclick="go('rep',document.querySelector('[data-view=rep]'))"><div class="ml">Attrition MTD</div><div class="mv">3.2%</div><div class="mc">↑ Above 3% target</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ct">Active Exits</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input type="text" placeholder="Search employee…" style="width:180px;padding:6px 10px;font-size:12px;">
+        <select style="padding:6px 10px;font-size:12px;width:130px;"><option>All Exit Types</option><option>Resignation</option><option>Termination</option><option>Absconding</option><option>Retirement</option></select>
+        <select style="padding:6px 10px;font-size:12px;width:130px;"><option>All Stages</option><option>Pending Approval</option><option>In Progress</option><option>F&amp;F Pending</option><option>Closed</option></select>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Employee</th><th>Exit Type</th><th>LWD</th><th>Stage</th><th>Clearance</th><th>Tasks</th><th>Days Left</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr onclick="go('rec',document.querySelector('[data-view=rec]'))">
+            <td><div class="ec"><div class="ea" style="background:#fee2e2;color:#dc2626;">PS</div><div class="ei"><div class="en">Priya Sharma</div><div class="eid">EMP-1042 · Engineering</div></div></div></td>
+            <td><span class="badge bb">Resignation</span></td>
+            <td><strong style="color:var(--red);">15 Jul 2026</strong></td>
+            <td><span class="badge ba">In Progress</span></td>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div class="pb" style="width:70px;"><div class="pf green" style="width:60%;"></div></div><span style="font-size:11px;color:var(--g500);">3/5</span></div></td>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div class="pb" style="width:70px;"><div class="pf blue" style="width:75%;"></div></div><span style="font-size:11px;color:var(--g500);">6/8</span></div></td>
+            <td><strong style="color:var(--red);font-size:13px;">17 days</strong></td>
+            <td><div style="display:flex;gap:4px;"><button class="btn btn-s btn-sm" onclick="event.stopPropagation();go('rec',document.querySelector('[data-view=rec]'))">View</button><button class="btn btn-s btn-sm" onclick="event.stopPropagation()">Remind</button></div></td>
+          </tr>
+          <tr onclick="go('rec',document.querySelector('[data-view=rec]'))">
+            <td><div class="ec"><div class="ea" style="background:#fef3c7;color:#d97706;">RV</div><div class="ei"><div class="en">Rohit Verma <span class="badge bgr" style="font-size:9px;padding:1px 5px;margin-left:4px;">CONF.</span></div><div class="eid">EMP-0891 · Sales</div></div></div></td>
+            <td><span class="badge br">Termination</span></td>
+            <td><strong>30 Jun 2026</strong></td>
+            <td><span class="badge br">F&amp;F Pending</span></td>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div class="pb" style="width:70px;"><div class="pf green" style="width:100%;"></div></div><span style="font-size:11px;color:var(--green);">5/5 ✓</span></div></td>
+            <td><div style="display:flex;align-items:center;gap:6px;"><div class="pb" style="width:70px;"><div class="pf green" style="width:100%;"></div></div><span style="font-size:11px;color:var(--green);">8/8 ✓</span></div></td>
+            <td><strong style="color:var(--red);font-size:13px;">2 days</strong></td>
+            <td><button class="btn btn-p btn-sm" onclick="event.stopPropagation();go('ff',document.querySelector('[data-view=ff]'))">Process F&amp;F</button></td>
+          </tr>
+          <tr onclick="go('absc',document.querySelector('[data-view=absc]'))">
+            <td><div class="ec"><div class="ea" style="background:#fce7f3;color:#db2777;">AM</div><div class="ei"><div class="en">Arun Mishra</div><div class="eid">EMP-0654 · Operations</div></div></div></td>
+            <td><span class="badge br">Absconding</span></td>
+            <td><span style="color:var(--g400);font-size:12px;">Pending</span></td>
+            <td><span class="badge br">SCN Issued</span></td>
+            <td>—</td><td>—</td>
+            <td><span class="badge br">Response: 3d</span></td>
+            <td><button class="btn btn-s btn-sm" onclick="event.stopPropagation();go('absc',document.querySelector('[data-view=absc]'))">View Case</button></td>
+          </tr>
+          <tr onclick="go('appr',document.querySelector('[data-view=appr]'))">
+            <td><div class="ec"><div class="ea" style="background:#e0e7ff;color:#4338ca;">KS</div><div class="ei"><div class="en">Kavita Singh</div><div class="eid">EMP-1123 · HR</div></div></div></td>
+            <td><span class="badge bb">Resignation</span></td>
+            <td>01 Aug 2026</td>
+            <td><span class="badge bb">Pending Approval</span></td>
+            <td>—</td><td>—</td><td>34 days</td>
+            <td><button class="btn btn-p btn-sm" onclick="event.stopPropagation();go('appr',document.querySelector('[data-view=appr]'))">Approve</button></td>
+          </tr>
+          <tr onclick="go('rec',document.querySelector('[data-view=rec]'))">
+            <td><div class="ec"><div class="ea" style="background:#d1fae5;color:#065f46;">DJ</div><div class="ei"><div class="en">Deepak Joshi</div><div class="eid">EMP-0312 · Finance</div></div></div></td>
+            <td><span class="badge bp">Retirement</span></td>
+            <td>30 Jun 2026</td>
+            <td><span class="badge bg">Closed</span></td>
+            <td><span style="color:var(--green);font-weight:700;font-size:12px;">✓ All cleared</span></td>
+            <td><span style="color:var(--green);font-weight:700;font-size:12px;">✓ Complete</span></td>
+            <td><span class="badge bg">Done</span></td>
+            <td><button class="btn btn-g btn-sm" onclick="event.stopPropagation()">Archive</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: INITIATE EXIT ═══════ -->
+<div id="v-init" class="view">
+  <div class="ph"><div style="display:flex;align-items:center;gap:10px;"><button class="btn btn-g btn-sm" onclick="go('dash',document.querySelector('[data-view=dash]'))">← Back</button><div><div class="pt">Initiate Exit</div><div class="ps">Start the offboarding process for an employee</div></div></div></div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+    <div class="card">
+      <div class="ch"><div class="ct">Exit Details</div><div style="display:flex;gap:6px;"><span class="badge bgr">Employee Init.</span><span class="badge bgr">HR Init.</span><span class="badge bk">Manager Init.</span></div></div>
+      <div class="cb">
+        <div class="fsect">
+          <div class="fsect-t">01 — Employee &amp; Exit Type</div>
+          <div class="fg2">
+            <div class="fg fw"><label>Search Employee <span class="req">*</span></label><input type="text" placeholder="Type name or employee ID…"><span class="fh">Once selected, joining date, notice period, and eligibility auto-populate.</span></div>
+            <div class="fg"><label>Exit Type <span class="req">*</span></label>
+              <select id="etsel" onchange="handleET()">
+                <option value="">Select exit type</option>
+                <option value="res">Resignation</option>
+                <option value="tc">Termination (With Cause)</option>
+                <option value="tnc">Termination (Without Cause)</option>
+                <option value="ret">Retirement</option>
+                <option value="eoc">End of Contract</option>
+                <option value="lay">Layoff / Redundancy</option>
+                <option value="abs">Absconding</option>
+                <option value="dth">Death in Service</option>
+              </select>
+            </div>
+            <div class="fg"><label>Exit Reason <span class="req">*</span></label>
+              <select><option value="">Select reason</option><option>Better Opportunity</option><option>Personal Reasons</option><option>Higher Education</option><option>Work-Life Balance</option><option>Compensation Mismatch</option><option>Relocation</option><option>Health Reasons</option></select>
+            </div>
+            <div class="fg"><label>Resignation Date <span class="req">*</span></label><input type="date" value="2026-06-28"></div>
+            <div class="fg"><label>Last Working Day</label><input type="date" value="2026-07-27" style="background:var(--g50);"><span class="fh">Auto-calculated from notice period. Editable with justification.</span></div>
+            <div class="fg fw"><label>Notice Period Handling <span class="req">*</span></label>
+              <div class="tog">
+                <div class="tgo on" onclick="selTog(this)">Serving Full Notice</div>
+                <div class="tgo" onclick="selTog(this)">Buyout (Pay &amp; Leave Early)</div>
+                <div class="tgo" onclick="selTog(this)">Waiver (Manager Approved)</div>
+              </div>
+            </div>
+            <div class="fg fw" style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--g50);border-radius:var(--rs);">
+              <div><div style="font-size:13px;font-weight:700;">Mark as Confidential</div><div style="font-size:11px;color:var(--g400);margin-top:2px;">Hides from roles without confidential permission</div></div>
+              <label class="ts"><input type="checkbox"><span class="tsl"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="fsect">
+          <div class="fsect-t">02 — Discussion Log</div>
+          <div class="fg2">
+            <div class="fg fw"><label>Was a discussion held? <span class="req">*</span></label><div class="tog" style="max-width:180px;"><div class="tgo on" onclick="selTog(this)">Yes</div><div class="tgo" onclick="selTog(this)">No</div></div></div>
+            <div class="fg"><label>Discussion Date <span class="req">*</span></label><input type="date" value="2026-06-27"></div>
+            <div class="fg fw"><label>Discussion Summary <span class="req">*</span></label><textarea placeholder="Brief summary of the exit discussion held with the employee…"></textarea></div>
+          </div>
+        </div>
+
+        <div class="fsect">
+          <div class="fsect-t">03 — Handover &amp; Notes</div>
+          <div class="fg"><label>Handover Instructions</label><textarea placeholder="Knowledge transfer notes, pending work, contacts to hand over…"></textarea></div>
+        </div>
+
+        <div class="al al-i" style="margin-bottom:18px;">
+          <span>ℹ️</span>
+          <div><strong>Employee Acknowledgement Required</strong>Employee must confirm: "I have read my employment contract and understand my notice period obligations." Captured with timestamp and IP.</div>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-p" onclick="openM('suc')">Submit for Approval</button>
+          <button class="btn btn-s">Save as Draft</button>
+          <button class="btn btn-g" onclick="go('dash',document.querySelector('[data-view=dash]'))">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Init Sidebar -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="ch"><div class="ct">Notice Period Info</div></div>
+        <div class="cb" style="padding:14px;">
+          <div class="ii" style="margin-bottom:8px;"><div class="il">Notice Period</div><div class="iv">30 Days</div></div>
+          <div class="ii" style="margin-bottom:8px;"><div class="il">Date of Joining</div><div class="iv">12 Mar 2022</div></div>
+          <div class="ii" style="margin-bottom:8px;"><div class="il">Service Duration</div><div class="iv">4Y 3M 16D</div></div>
+          <div class="ii" style="border-top:2.5px solid var(--black);margin-top:4px;padding-top:12px;"><div class="il">Gratuity Eligible</div><div class="iv" style="color:var(--green);">✓ Yes — 4Y 240D met</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ct">Approval Chain</div></div>
+        <div class="cb" style="padding:14px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+            <div class="ea" style="width:28px;height:28px;font-size:10px;">RM</div>
+            <div><div style="font-size:12px;font-weight:700;">Reporting Manager</div><div style="font-size:11px;color:var(--g400);">Level 1 · SLA: 2 days</div></div>
+          </div>
+          <div style="border-left:2px solid var(--g200);margin-left:14px;height:12px;"></div>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:2px;">
+            <div class="ea" style="width:28px;height:28px;font-size:10px;background:var(--g100);color:var(--g600);">HR</div>
+            <div><div style="font-size:12px;font-weight:700;">HR Manager</div><div style="font-size:11px;color:var(--g400);">Level 2 · SLA: 2 days</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ct">Checklist Preview</div></div>
+        <div>
+          <div class="cli"><div class="cc"></div><span style="font-size:12px;">IT Access Revocation</span></div>
+          <div class="cli"><div class="cc"></div><span style="font-size:12px;">Asset Return</span></div>
+          <div class="cli"><div class="cc"></div><span style="font-size:12px;">Finance Clearance</span></div>
+          <div class="cli"><div class="cc"></div><span style="font-size:12px;">Knowledge Transfer</span></div>
+          <div class="cli"><div class="cc"></div><span style="font-size:12px;">Exit Survey</span></div>
+          <div class="cli"><div class="cc"></div><span style="font-size:12px;">Admin Clearance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: EXIT RECORD ═══════ -->
+<div id="v-rec" class="view">
+  <div class="ph">
+    <button class="btn btn-g btn-sm" onclick="go('dash',document.querySelector('[data-view=dash]'))" style="margin-bottom:14px;">← Back to Dashboard</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="ea" style="width:50px;height:50px;font-size:17px;background:#fee2e2;color:#dc2626;">PS</div>
+        <div>
+          <div class="pt" style="font-size:20px;">Priya Sharma</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;color:var(--g500);">EMP-1042 · Software Engineer · Engineering</span>
+            <span class="badge bb">Resignation</span><span class="badge ba">In Progress</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;">Last Working Day</div>
+        <div style="font-size:24px;font-weight:900;color:var(--red);letter-spacing:-1px;">15 Jul 2026</div>
+        <div style="font-size:12px;color:var(--red);font-weight:700;">17 days remaining</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="pipe">
+    <div class="ps2 done" onclick="exitTab('ov',0)"><div class="sd">✓</div><div class="sl">Initiated</div></div>
+    <div class="ps2 done" onclick="exitTab('ov',0)"><div class="sd">✓</div><div class="sl">Approved</div></div>
+    <div class="ps2 active" onclick="exitTab('tsk',2)"><div class="sd">3</div><div class="sl">In Progress</div></div>
+    <div class="ps2" onclick="exitTab('clr',3)"><div class="sd">4</div><div class="sl">Clearance</div></div>
+    <div class="ps2" onclick="exitTab('fff',6)"><div class="sd">5</div><div class="sl">F&amp;F</div></div>
+    <div class="ps2" onclick="exitTab('dcs',7)"><div class="sd">6</div><div class="sl">Documents</div></div>
+    <div class="ps2" onclick="exitTab('ov',0)"><div class="sd">7</div><div class="sl">Closed</div></div>
+  </div>
+
+  <div class="tabs" id="rec-tabs">
+    <div class="tab on" onclick="exitTab('ov',this)">Overview</div>
+    <div class="tab" onclick="exitTab('np',this)">Notice Period</div>
+    <div class="tab" onclick="exitTab('tsk',this)">Tasks <span class="badge ba" style="font-size:9px;margin-left:3px;">2</span></div>
+    <div class="tab" onclick="exitTab('clr',this)">Clearance</div>
+    <div class="tab" onclick="exitTab('ast',this)">Assets</div>
+    <div class="tab" onclick="exitTab('ei',this)">Exit Interview</div>
+    <div class="tab" onclick="exitTab('fff',this)">F&amp;F</div>
+    <div class="tab" onclick="exitTab('dcs',this)">Documents</div>
+    <div class="tab" onclick="exitTab('aud',this)">Audit Trail</div>
+  </div>
+
+  <!-- TAB: OVERVIEW -->
+  <div id="et-ov" class="tc on">
+    <div class="c2">
+      <div>
+        <div class="ig c2" style="margin-bottom:18px;">
+          <div class="ii"><div class="il">Resignation Date</div><div class="iv">28 Jun 2026</div></div>
+          <div class="ii"><div class="il">Last Working Day</div><div class="iv">15 Jul 2026</div></div>
+          <div class="ii"><div class="il">Notice Period</div><div class="iv">30 Days</div></div>
+          <div class="ii"><div class="il">Service Duration</div><div class="iv">4Y 3M 16D</div></div>
+          <div class="ii"><div class="il">Gratuity Eligible</div><div class="iv" style="color:var(--green);">✓ Yes</div></div>
+          <div class="ii"><div class="il">Initiated By</div><div class="iv">Employee</div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct">Overall Progress</div></div>
+          <div class="cb">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Tasks</span><span style="font-weight:700;">6/8</span></div><div class="pb"><div class="pf blue" style="width:75%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Clearances</span><span style="font-weight:700;">3/5</span></div><div class="pb"><div class="pf amber" style="width:60%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Assets Returned</span><span style="font-weight:700;">2/3</span></div><div class="pb"><div class="pf amber" style="width:67%;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>F&amp;F Settlement</span><span style="font-weight:700;color:var(--g400);">Not Started</span></div><div class="pb"><div class="pf blue" style="width:0%;"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="ch"><div class="ct">Approval History</div></div>
+          <div class="cb">
+            <div class="tl">
+              <div class="tli"><div class="tld g"></div><div class="tlt">28 Jun 2026, 10:14 AM</div><div class="tlx"><strong>Rahul Verma</strong> (Manager) approved</div></div>
+              <div class="tli"><div class="tld g"></div><div class="tlt">28 Jun 2026, 11:32 AM</div><div class="tlx"><strong>Neha Kapoor</strong> (HR) confirmed LWD &amp; started offboarding</div></div>
+              <div class="tli" style="padding-bottom:0;"><div class="tld k"></div><div class="tlt">28 Jun 2026, 11:35 AM</div><div class="tlx">Tasks auto-assigned to IT, Finance, Admin, Manager, HR</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="cursor:pointer;" onclick="go('ff',document.querySelector('[data-view=ff]'))">
+          <div class="ch"><div class="ct">F&amp;F Estimate</div><span class="badge ba">Preliminary</span></div>
+          <div class="cb">
+            <div style="font-size:11px;color:var(--g400);margin-bottom:4px;">Estimated net payable</div>
+            <div style="font-size:30px;font-weight:900;letter-spacing:-1.5px;color:var(--black);">₹92,332</div>
+            <div style="font-size:11px;color:var(--g400);margin-top:4px;">Tap to view full breakdown →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: NOTICE PERIOD -->
+  <div id="et-np" class="tc">
+    <div class="c2">
+      <div class="card">
+        <div class="ch"><div class="ct">Notice Period Details</div><span class="badge bg">Serving Full Notice</span></div>
+        <div class="cb">
+          <div class="ig c2" style="margin-bottom:16px;">
+            <div class="ii"><div class="il">Notice Period</div><div class="iv">30 Days</div></div>
+            <div class="ii"><div class="il">Start Date</div><div class="iv">28 Jun 2026</div></div>
+            <div class="ii"><div class="il">End Date (LWD)</div><div class="iv">27 Jul 2026</div></div>
+            <div class="ii"><div class="il">Confirmed LWD</div><div class="iv" style="color:var(--red);">15 Jul 2026</div></div>
+            <div class="ii"><div class="il">Waived Days</div><div class="iv">12 days</div></div>
+            <div class="ii"><div class="il">Waiver Reason</div><div class="iv" style="font-size:12px;">Manager Approved</div></div>
+          </div>
+          <div class="al al-i">
+            <span>ℹ️</span>
+            <div>12 days notice waived by Rahul Verma (Manager) on 28 Jun 2026. Waiver logged permanently in audit trail. No notice pay recovery applicable.</div>
+          </div>
+          <div style="margin-top:16px;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Notice Period Leaves (Impact)</div>
+            <div style="display:flex;gap:8px;font-size:12px;">
+              <div style="flex:1;padding:10px;background:var(--g50);border-radius:var(--rs);text-align:center;"><div style="font-weight:800;font-size:16px;">0</div><div style="color:var(--g500);">CL taken</div></div>
+              <div style="flex:1;padding:10px;background:var(--g50);border-radius:var(--rs);text-align:center;"><div style="font-weight:800;font-size:16px;">0</div><div style="color:var(--g500);">PL taken</div></div>
+              <div style="flex:1;padding:10px;background:var(--g50);border-radius:var(--rs);text-align:center;"><div style="font-weight:800;font-size:16px;">No</div><div style="color:var(--g500);">LWD extended</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Withdrawal Window</div></div>
+        <div class="cb">
+          <div style="font-size:13px;color:var(--g600);margin-bottom:14px;">Employee can withdraw resignation until the manager-approved deadline. After that, withdrawal requires HR Head approval.</div>
+          <div class="ii" style="margin-bottom:8px;"><div class="il">Withdrawal Deadline</div><div class="iv">04 Jul 2026</div></div>
+          <div class="ii" style="margin-bottom:14px;"><div class="il">Status</div><div class="iv" style="color:var(--green);">Window Open</div></div>
+          <button class="btn btn-s" style="width:100%;">Process Withdrawal Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: TASKS -->
+  <div id="et-tsk" class="tc">
+    <div class="act">
+      <div class="actl"><div class="fc on">All Tasks</div><div class="fc">Pending</div><div class="fc">Overdue</div><div class="fc">Done</div></div>
+      <button class="btn btn-s btn-sm">+ Add Task</button>
+    </div>
+    <div class="card">
+      <div>
+        <div class="cli"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">IT — Revoke System Access</div><div style="font-size:11px;color:var(--g400);">Vikram Singh · Done 26 Jun 2026</div></div><div class="sla h"><div class="slad"></div>Done</div></div>
+        <div class="cli"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Admin — Collect ID Card &amp; Access Card</div><div style="font-size:11px;color:var(--g400);">Admin Team · Done 27 Jun 2026</div></div><div class="sla h"><div class="slad"></div>Done</div></div>
+        <div class="cli"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Manager — Knowledge Transfer</div><div style="font-size:11px;color:var(--g400);">Rahul Verma · Done 27 Jun 2026</div></div><div class="sla h"><div class="slad"></div>Done</div></div>
+        <div class="cli"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">HR — Conduct Exit Interview</div><div style="font-size:11px;color:var(--g400);">Neha Kapoor · Done 27 Jun 2026</div></div><div class="sla h"><div class="slad"></div>Done</div></div>
+        <div class="cli"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">IT — Disable Email &amp; Cloud Access</div><div style="font-size:11px;color:var(--g400);">Vikram Singh · Done 28 Jun 2026</div></div><div class="sla h"><div class="slad"></div>Done</div></div>
+        <div class="cli"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Manager — No Dues Sign-off</div><div style="font-size:11px;color:var(--g400);">Rahul Verma · Done 28 Jun 2026</div></div><div class="sla h"><div class="slad"></div>Done</div></div>
+        <div class="cli"><div class="cc ip"></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">IT — Asset Recovery (MacBook Pro)</div><div style="font-size:11px;color:var(--g400);">Vikram Singh · Due: 10 Jul 2026</div></div><div class="sla w"><div class="slad"></div>12 days left</div><button class="btn btn-s btn-sm" style="margin-left:8px;">Remind</button></div>
+        <div class="cli"><div class="cc ov"></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Finance — Expense Settlement</div><div style="font-size:11px;color:var(--red);">Amit Joshi · Overdue by 2 days</div></div><div class="sla b"><div class="slad"></div>SLA Breached</div><button class="btn btn-d btn-sm" style="margin-left:8px;">Escalate</button></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:var(--g400);text-align:center;">Employee exit survey (optional) — sent separately to employee portal. Due 14 Jul 2026.</div>
+  </div>
+
+  <!-- TAB: CLEARANCE -->
+  <div id="et-clr" class="tc">
+    <div class="al al-w"><span>⚠️</span><div><strong>2 clearances pending</strong>Finance and IT clearances must be obtained before F&amp;F can be initiated.</div></div>
+    <div class="clg">
+      <div class="clc cl"><div class="cld">HR</div><div class="clo">Neha Kapoor</div><span class="badge bg">✓ Cleared</span><div style="font-size:10.5px;color:var(--green);margin-top:4px;">27 Jun 2026, 3:12 PM</div></div>
+      <div class="clc cl"><div class="cld">Reporting Manager</div><div class="clo">Rahul Verma</div><span class="badge bg">✓ Cleared</span><div style="font-size:10.5px;color:var(--green);margin-top:4px;">27 Jun 2026, 2:45 PM</div></div>
+      <div class="clc cl"><div class="cld">Admin</div><div class="clo">Admin Team</div><span class="badge bg">✓ Cleared</span><div style="font-size:10.5px;color:var(--green);margin-top:4px;">27 Jun 2026, 4:00 PM</div></div>
+      <div class="clc ov2"><div class="cld">Finance</div><div class="clo">Amit Joshi</div><span class="badge br">⚠ Overdue 3 days</span><div style="display:flex;gap:6px;margin-top:10px;"><button class="btn btn-s btn-sm">Remind</button><button class="btn btn-s btn-sm" onclick="openM('ovr')">Override</button></div></div>
+      <div class="clc pe"><div class="cld">IT</div><div class="clo">Vikram Singh</div><span class="badge ba">⏳ Pending</span><div style="font-size:10.5px;color:var(--amber);margin-top:4px;">Waiting: asset return</div><div style="margin-top:8px;"><button class="btn btn-s btn-sm">Remind</button></div></div>
+    </div>
+  </div>
+
+  <!-- TAB: ASSETS -->
+  <div id="et-ast" class="tc">
+    <div class="card">
+      <div class="ch"><div class="ct">Assigned Assets</div><button class="btn btn-s btn-sm">+ Add Asset</button></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Asset</th><th>Asset ID</th><th>Category</th><th>Since</th><th>Return Status</th><th>Condition</th><th>Update</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MacBook Pro 14"</strong></td><td style="font-size:11px;color:var(--g400);">AST-2023-0412</td><td>Laptop</td><td>12 Mar 2022</td><td><span class="badge ba">Pending Return</span></td><td>—</td><td><select style="font-size:11.5px;padding:4px 8px;width:auto;"><option>Update Status</option><option>Returned — Good</option><option>Returned — Damaged</option><option>Not Returned</option></select></td></tr>
+            <tr><td><strong>Apple iPhone 13</strong></td><td style="font-size:11px;color:var(--g400);">AST-2023-0891</td><td>Mobile</td><td>01 Jan 2023</td><td><span class="badge bg">Returned</span></td><td><span class="badge bg">Good</span></td><td><button class="btn btn-g btn-sm">View</button></td></tr>
+            <tr><td><strong>Access Card</strong></td><td style="font-size:11px;color:var(--g400);">AST-ACC-1042</td><td>Security</td><td>12 Mar 2022</td><td><span class="badge bg">Returned</span></td><td><span class="badge bg">Good</span></td><td><button class="btn btn-g btn-sm">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: EXIT INTERVIEW -->
+  <div id="et-ei" class="tc">
+    <div class="c2">
+      <div class="card"><div class="ch"><div class="ct">Exit Survey (Employee)</div><span class="badge ba">Pending</span></div><div class="cb" style="text-align:center;padding:32px 20px;"><div style="font-size:36px;margin-bottom:10px;">📋</div><div style="font-size:14px;font-weight:700;color:var(--g700);">Survey Sent — Awaiting Response</div><div style="font-size:12px;color:var(--g400);margin-top:4px;">Sent 28 Jun 2026 · Due 14 Jul 2026</div><button class="btn btn-s" style="margin-top:14px;">Resend Survey</button></div></div>
+      <div class="card">
+        <div class="ch"><div class="ct">HR Exit Interview</div><span class="badge bg">Completed</span></div>
+        <div class="cb">
+          <div style="font-size:11.5px;color:var(--g500);margin-bottom:10px;">Conducted by Neha Kapoor · 27 Jun 2026</div>
+          <div style="background:var(--g50);border-radius:var(--rs);padding:12px;font-size:13px;color:var(--g700);line-height:1.6;font-style:italic;">"Primary reason: 40% salary hike at new company. Satisfied with team and management. Would consider returning if opportunity arises."</div>
+          <div style="display:flex;gap:12px;margin-top:14px;">
+            <div><div style="font-size:11px;color:var(--g400);">Primary Reason</div><span class="badge bgr" style="margin-top:4px;display:inline-flex;">Better Compensation</span></div>
+            <div><div style="font-size:11px;color:var(--g400);">Rehire Status</div><span class="badge bg" style="margin-top:4px;display:inline-flex;">✓ Eligible</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: F&F (in record) -->
+  <div id="et-fff" class="tc">
+    <div class="al al-i"><span>ℹ️</span><div><strong>F&amp;F cannot be initiated yet.</strong> Finance clearance is pending. Complete all mandatory clearances first.</div></div>
+    <div style="text-align:center;padding:40px 20px;">
+      <div style="font-size:40px;margin-bottom:10px;">💰</div>
+      <div style="font-size:15px;font-weight:800;color:var(--g700);">F&amp;F Not Yet Initiated</div>
+      <div style="font-size:28px;font-weight:900;letter-spacing:-1px;margin:16px 0;color:var(--black);">~₹92,332</div>
+      <div style="font-size:12px;color:var(--g400);margin-bottom:18px;">Preliminary estimate · Subject to final calculation</div>
+      <button class="btn btn-p" onclick="go('ff',document.querySelector('[data-view=ff]'))">Open Full F&amp;F Calculator →</button>
+    </div>
+  </div>
+
+  <!-- TAB: DOCUMENTS (in record) -->
+  <div id="et-dcs" class="tc">
+    <div class="di"><div class="dic" style="background:#dcfce7;">✅</div><div class="din-w"><div class="din">Resignation Acceptance Letter</div><div class="dim">v1.0 · Generated 28 Jun 2026 · PDF</div></div><span class="badge bg" style="margin-left:auto;">Available</span><button class="btn btn-s btn-sm" style="margin-left:8px;">Download</button><button class="btn btn-g btn-sm">Email</button></div>
+    <div class="di" style="opacity:.5;"><div class="dic">📄</div><div class="din-w"><div class="din">Relieving Letter</div><div class="dim">Generates on LWD (15 Jul 2026)</div></div><span class="badge bgr" style="margin-left:auto;">Pending LWD</span></div>
+    <div class="di" style="opacity:.5;"><div class="dic">📄</div><div class="din-w"><div class="din">Experience Letter</div><div class="dim">Generates after F&amp;F lock</div></div><span class="badge bgr" style="margin-left:auto;">Pending F&amp;F</span></div>
+    <div class="di" style="opacity:.5;"><div class="dic">📋</div><div class="din-w"><div class="din">No Dues Certificate</div><div class="dim">After all clearances obtained</div></div><span class="badge ba" style="margin-left:auto;">2 Clearances Pending</span></div>
+    <div class="di" style="opacity:.5;"><div class="dic">💰</div><div class="din-w"><div class="din">F&amp;F Settlement Statement</div><div class="dim">After F&amp;F lock</div></div><span class="badge bgr" style="margin-left:auto;">Pending F&amp;F</span></div>
+  </div>
+
+  <!-- TAB: AUDIT -->
+  <div id="et-aud" class="tc">
+    <div class="al al-i" style="margin-bottom:16px;"><span>🔒</span><div><strong>Immutable Audit Trail</strong>Append-only. No record can be edited, deleted, or backdated — including by System Admin. Retention: 7 years.</div></div>
+    <div class="card"><div class="cb">
+      <div class="tl">
+        <div class="tli"><div class="tld k"></div><div class="tlt">28 Jun 2026, 9:47 AM</div><div class="tlx">Resignation submitted by <strong>Priya Sharma</strong> via Employee Self-Service</div><div class="tly">IP: Masked · Browser: Chrome · Device: Desktop</div></div>
+        <div class="tli"><div class="tld b"></div><div class="tlt">28 Jun 2026, 10:14 AM</div><div class="tlx">Resignation approved by <strong>Rahul Verma</strong> (Reporting Manager)</div></div>
+        <div class="tli"><div class="tld g"></div><div class="tlt">28 Jun 2026, 11:32 AM</div><div class="tlx">LWD confirmed as <strong>15 Jul 2026</strong> by <strong>Neha Kapoor</strong> (HR Executive)</div></div>
+        <div class="tli"><div class="tld b"></div><div class="tlt">28 Jun 2026, 11:35 AM</div><div class="tlx">Offboarding tasks auto-assigned — IT, Finance, Admin, Manager, HR</div></div>
+        <div class="tli"><div class="tld g"></div><div class="tlt">27 Jun 2026, 2:45 PM</div><div class="tlx">Manager clearance by <strong>Rahul Verma</strong></div></div>
+        <div class="tli"><div class="tld g"></div><div class="tlt">27 Jun 2026, 3:12 PM</div><div class="tlx">HR clearance by <strong>Neha Kapoor</strong></div></div>
+        <div class="tli" style="padding-bottom:0;"><div class="tld a"></div><div class="tlt">28 Jun 2026, 8:00 AM</div><div class="tlx">Finance clearance SLA breached — escalation sent to Finance Head</div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: APPROVALS ═══════ -->
+<div id="v-appr" class="view">
+  <div class="ph"><div class="pt">Pending Approvals</div><div class="ps">3 exits awaiting your action · Oldest: 2 days</div></div>
+
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <!-- Card 1 -->
+    <div class="card">
+      <div style="padding:18px 20px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="ea" style="background:#e0e7ff;color:#4338ca;">KS</div>
+            <div><div style="font-size:14px;font-weight:800;">Kavita Singh</div><div style="font-size:12px;color:var(--g500);">EMP-1123 · HR Executive · Human Resources</div></div>
+          </div>
+          <div style="text-align:right;"><div class="sla h" style="justify-content:flex-end;"><div class="slad"></div>1 day remaining</div><div style="font-size:11px;color:var(--g400);margin-top:2px;">SLA: 2 days</div></div>
+        </div>
+        <div class="ig" style="margin-bottom:14px;">
+          <div class="ii"><div class="il">Exit Type</div><div class="iv">Resignation</div></div>
+          <div class="ii"><div class="il">Exit Reason</div><div class="iv" style="font-size:12px;">Better Opportunity</div></div>
+          <div class="ii"><div class="il">Notice Period</div><div class="iv">30 Days</div></div>
+          <div class="ii"><div class="il">Proposed LWD</div><div class="iv">01 Aug 2026</div></div>
+        </div>
+        <div style="background:var(--g50);border-radius:var(--rs);padding:12px;font-size:12.5px;color:var(--g700);font-style:italic;margin-bottom:14px;">"I've enjoyed my time here and appreciate the opportunities given to me. I'm leaving for a role that better aligns with my career goals."</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-p" onclick="openM('appr')">✓ Approve</button>
+          <button class="btn btn-s" onclick="openM('appr')">↩ Send Back</button>
+          <button class="btn btn-d btn-sm" onclick="openM('appr')">✗ Reject</button>
+          <button class="btn btn-g btn-sm" style="margin-left:auto;">Delegate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div style="padding:18px 20px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="ea" style="background:#fce7f3;color:#db2777;">MR</div>
+            <div><div style="font-size:14px;font-weight:800;">Meera Rao</div><div style="font-size:12px;color:var(--g500);">EMP-0745 · Product Manager · Product</div></div>
+          </div>
+          <div style="text-align:right;"><div class="sla b" style="justify-content:flex-end;"><div class="slad"></div>SLA Breached</div><div style="font-size:11px;color:var(--g400);margin-top:2px;">2 days overdue</div></div>
+        </div>
+        <div class="ig" style="margin-bottom:14px;">
+          <div class="ii"><div class="il">Exit Type</div><div class="iv">Resignation</div></div>
+          <div class="ii"><div class="il">Exit Reason</div><div class="iv" style="font-size:12px;">Relocation</div></div>
+          <div class="ii"><div class="il">Notice Period</div><div class="iv">60 Days</div></div>
+          <div class="ii"><div class="il">Proposed LWD</div><div class="iv">31 Aug 2026</div></div>
+        </div>
+        <div class="al al-w" style="margin-bottom:12px;">⚠️ SLA breached. This has been escalated to HR Head.</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-p" onclick="openM('appr')">✓ Approve</button>
+          <button class="btn btn-s" onclick="openM('appr')">↩ Send Back</button>
+          <button class="btn btn-d btn-sm" onclick="openM('appr')">✗ Reject</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 - Withdrawal -->
+    <div class="card">
+      <div style="padding:18px 20px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="ea" style="background:#d1fae5;color:#065f46;">SP</div>
+            <div><div style="font-size:14px;font-weight:800;">Sanjay Patel</div><div style="font-size:12px;color:var(--g500);">EMP-0553 · Senior Developer · Engineering</div></div>
+          </div>
+          <div><span class="badge bp">Withdrawal Request</span></div>
+        </div>
+        <div class="al al-i" style="margin-bottom:12px;"><span>↩</span><div>Employee has requested to <strong>withdraw their resignation</strong> submitted on 20 Jun 2026. Reason: "Personal situation resolved. I wish to continue my employment."</div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-p" onclick="openM('appr')">✓ Approve Withdrawal</button>
+          <button class="btn btn-d btn-sm" onclick="openM('appr')">✗ Decline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: TASKS ═══════ -->
+<div id="v-tasks" class="view">
+  <div class="ph"><div class="pt">All Tasks</div><div class="ps">Offboarding tasks across all active exits</div></div>
+  <div class="sr">
+    <div class="sb2"><div class="sn">42</div><div class="sl2">Total Tasks</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--green);">28</div><div class="sl2">Completed</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--amber);">8</div><div class="sl2">Pending</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--red);">6</div><div class="sl2">Overdue</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Tasks Overview</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><div class="fc on">All</div><div class="fc">Overdue</div><div class="fc">IT</div><div class="fc">Finance</div><div class="fc">Admin</div></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Task</th><th>Employee</th><th>Assigned To</th><th>Dept.</th><th>Due</th><th>Status</th><th>SLA</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Revoke System Access</strong></td><td>Priya Sharma</td><td>Vikram Singh</td><td>IT</td><td>26 Jun 2026</td><td><span class="badge bg">Done</span></td><td><div class="sla h"><div class="slad"></div>On Time</div></td></tr>
+        <tr><td><strong>Finance Clearance</strong></td><td>Priya Sharma</td><td>Amit Joshi</td><td>Finance</td><td>26 Jun 2026</td><td><span class="badge br">Overdue</span></td><td><div class="sla b"><div class="slad"></div>Breached</div></td></tr>
+        <tr><td><strong>IT Asset Recovery</strong></td><td>Priya Sharma</td><td>Vikram Singh</td><td>IT</td><td>10 Jul 2026</td><td><span class="badge ba">In Progress</span></td><td><div class="sla w"><div class="slad"></div>12d left</div></td></tr>
+        <tr><td><strong>Knowledge Transfer</strong></td><td>Priya Sharma</td><td>Rahul Verma</td><td>Engg.</td><td>27 Jun 2026</td><td><span class="badge bg">Done</span></td><td><div class="sla h"><div class="slad"></div>On Time</div></td></tr>
+        <tr><td><strong>Collect ID Card</strong></td><td>Priya Sharma</td><td>Admin Team</td><td>Admin</td><td>27 Jun 2026</td><td><span class="badge bg">Done</span></td><td><div class="sla h"><div class="slad"></div>On Time</div></td></tr>
+        <tr><td><strong>Collect ID Card</strong></td><td>Rohit Verma</td><td>Admin Team</td><td>Admin</td><td>28 Jun 2026</td><td><span class="badge br">Overdue</span></td><td><div class="sla b"><div class="slad"></div>Breached</div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: CLEARANCE ═══════ -->
+<div id="v-clear" class="view">
+  <div class="ph"><div class="pt">Clearances</div><div class="ps">Department clearance status across all active exits</div></div>
+  <div class="sr">
+    <div class="sb2"><div class="sn">24</div><div class="sl2">Total</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--green);">16</div><div class="sl2">Cleared</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--amber);">4</div><div class="sl2">Pending</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--red);">4</div><div class="sl2">Overdue</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Clearance Board</div><button class="btn btn-s btn-sm">Remind All Pending</button></div>
+    <div class="tw"><table>
+      <thead><tr><th>Employee</th><th>HR</th><th>Manager</th><th>IT</th><th>Finance</th><th>Admin</th><th>F&amp;F Status</th></tr></thead>
+      <tbody>
+        <tr onclick="go('rec',document.querySelector('[data-view=rec]'))"><td><div class="ec"><div class="ea" style="background:#fee2e2;color:#dc2626;">PS</div><div class="ei"><div class="en">Priya Sharma</div><div class="eid">EMP-1042</div></div></div></td><td><span class="badge bg">✓</span></td><td><span class="badge bg">✓</span></td><td><span class="badge ba">⏳</span></td><td><span class="badge br">⚠ Overdue</span></td><td><span class="badge bg">✓</span></td><td><span class="badge br">Blocked</span></td></tr>
+        <tr onclick="go('rec',document.querySelector('[data-view=rec]'))"><td><div class="ec"><div class="ea" style="background:#fef3c7;color:#d97706;">RV</div><div class="ei"><div class="en">Rohit Verma</div><div class="eid">EMP-0891</div></div></div></td><td><span class="badge bg">✓</span></td><td><span class="badge bg">✓</span></td><td><span class="badge bg">✓</span></td><td><span class="badge bg">✓</span></td><td><span class="badge bg">✓</span></td><td><span class="badge bg">Clear</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: ASSETS ═══════ -->
+<div id="v-assets" class="view">
+  <div class="ph"><div class="pt">Asset Recovery</div><div class="ps">Track all company assets for exiting employees</div></div>
+  <div class="sr">
+    <div class="sb2"><div class="sn">14</div><div class="sl2">Total Assets</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--green);">9</div><div class="sl2">Returned</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--amber);">4</div><div class="sl2">Pending</div></div>
+    <div class="sb2"><div class="sn" style="color:var(--red);">1</div><div class="sl2">Damaged</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">All Company Assets</div><button class="btn btn-s btn-sm">Export</button></div>
+    <div class="tw"><table>
+      <thead><tr><th>Asset</th><th>Employee</th><th>Category</th><th>Return Status</th><th>Condition</th><th>Damage Charge</th><th>Update</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MacBook Pro 14"</strong><br><span style="font-size:11px;color:var(--g400);">AST-2023-0412</span></td><td>Priya Sharma</td><td>Laptop</td><td><span class="badge ba">Pending</span></td><td>—</td><td>—</td><td><select style="font-size:11px;padding:4px 8px;width:auto;"><option>Update</option><option>Returned — Good</option><option>Returned — Damaged</option><option>Not Returned</option></select></td></tr>
+        <tr><td><strong>iPhone 13</strong><br><span style="font-size:11px;color:var(--g400);">AST-2023-0891</span></td><td>Priya Sharma</td><td>Mobile</td><td><span class="badge bg">Returned</span></td><td><span class="badge bg">Good</span></td><td>Nil</td><td><button class="btn btn-g btn-sm">View</button></td></tr>
+        <tr><td><strong>Dell Monitor 24"</strong><br><span style="font-size:11px;color:var(--g400);">AST-2022-1108</span></td><td>Rohit Verma</td><td>Monitor</td><td><span class="badge br">Damaged</span></td><td><span class="badge br">Cracked Screen</span></td><td><strong style="color:var(--red);">₹8,500</strong></td><td><button class="btn btn-g btn-sm">View</button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: ABSCONDING ═══════ -->
+<div id="v-absc" class="view">
+  <div class="ph"><div class="pt">Absconding Cases</div><div class="ps">2 active cases · 1 critical</div></div>
+
+  <div class="csb">
+    <div class="csbi"><div class="csbl">Case ID</div><div class="csbv">CASE-2026-00018</div></div>
+    <div class="csbdiv"></div>
+    <div class="csbi"><div class="csbl">Employee</div><div class="csbv">Arun Mishra · EMP-0654</div></div>
+    <div class="csbdiv"></div>
+    <div class="csbi"><div class="csbl">Status</div><div class="csbv">SCN Issued</div></div>
+    <div class="csbdiv"></div>
+    <div class="csbi"><div class="csbl">Response Window</div><div class="csbv" style="color:#ef4444;">3 days remaining</div></div>
+    <div class="csbdiv"></div>
+    <div class="csbi"><div class="csbl">Legal Risk</div><div class="csbv"><span style="background:var(--red);color:white;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:800;">HIGH</span></div></div>
+    <div style="margin-left:auto;"><span class="badge" style="background:rgba(239,68,68,.2);color:#ef4444;">⏸ LEGAL HOLD</span></div>
+  </div>
+
+  <div class="qa">
+    <button class="qab">📋 Issue SCN</button>
+    <button class="qab">📞 Log Contact Attempt</button>
+    <button class="qab" onclick="openM('evd')">📁 Upload Evidence</button>
+    <button class="qab">📤 Export Case File</button>
+    <button class="qab">⏸ Pause Case</button>
+    <button class="qab" style="background:var(--black);color:white;border-color:var(--black);">🚫 Terminate Employee</button>
+  </div>
+
+  <div class="c2">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="ch"><div class="ct">Case Overview — Arun Mishra</div><span style="background:var(--red);color:white;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:800;">HIGH RISK</span></div>
+        <div class="cb">
+          <div class="ig c2" style="margin-bottom:14px;">
+            <div class="ii"><div class="il">Days Absent</div><div class="iv" style="color:var(--red);">14 Days</div></div>
+            <div class="ii"><div class="il">Last Attendance</div><div class="iv">14 Jun 2026</div></div>
+            <div class="ii"><div class="il">SCN Issued</div><div class="iv">21 Jun 2026</div></div>
+            <div class="ii"><div class="il">Response Deadline</div><div class="iv" style="color:var(--red);">01 Jul 2026</div></div>
+            <div class="ii"><div class="il">Gratuity Eligible</div><div class="iv" style="color:var(--green);font-size:11.5px;">✓ YES — CANNOT FORFEIT</div></div>
+            <div class="ii"><div class="il">Policy Applied</div><div class="iv" style="font-size:11.5px;">Standard Employee</div></div>
+          </div>
+          <div class="al al-e"><span>⚖️</span><div><strong>Gratuity Protection Active</strong>Gratuity CANNOT be excluded from F&amp;F for absconding termination. Payment of Gratuity Act, 1972, Section 4(6). This is non-configurable and cannot be overridden.</div></div>
+          <div class="al al-w"><span>👤</span><div><strong>Human Approval Mandatory</strong>Any termination must be approved by an authorised person. Auto-termination cannot execute. CEO decision — unconditional.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ct">Contact Attempts Log</div><button class="btn btn-s btn-sm">+ Log Attempt</button></div>
+        <div>
+          <div class="cli"><span style="font-size:18px;">📞</span><div style="flex:1;"><div style="font-size:12.5px;font-weight:700;">Phone Call</div><div style="font-size:11px;color:var(--g400);">21 Jun 2026 · Neha Kapoor · No answer</div></div></div>
+          <div class="cli"><span style="font-size:18px;">📧</span><div style="flex:1;"><div style="font-size:12.5px;font-weight:700;">Email</div><div style="font-size:11px;color:var(--g400);">22 Jun 2026 · Delivered, no response</div></div></div>
+          <div class="cli"><span style="font-size:18px;">📬</span><div style="flex:1;"><div style="font-size:12.5px;font-weight:700;">Physical Letter (SCN)</div><div style="font-size:11px;color:var(--g400);">23 Jun 2026 · Courier to registered address</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="ch"><div class="ct">🔒 Digital Evidence Vault</div><button class="btn btn-s btn-sm" onclick="openM('evd')">Upload</button></div>
+        <div style="padding:8px 14px;background:var(--red-l);border-bottom:1px solid rgba(220,38,38,.1);"><span style="font-size:11px;color:var(--red);font-weight:700;">⚠ APPEND-ONLY — Cannot delete or modify after upload</span></div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;"><div class="dic">📊</div><div><div class="din" style="font-size:12px;">Biometric_Log_Arun_May-Jun2026.pdf</div><div class="dim">Biometric Log · Neha Kapoor · 21 Jun 2026</div></div></div>
+        <div class="di" style="border:none;border-radius:0;margin:0;"><div class="dic">📋</div><div><div class="din" style="font-size:12px;">SCN_Arun_21Jun2026.pdf</div><div class="dim">Show Cause Notice · 21 Jun 2026</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ct">⏸ Exception / Pause Case</div></div>
+        <div class="cb">
+          <div style="font-size:12.5px;color:var(--g600);margin-bottom:12px;">Pause if extenuating circumstances discovered. All SLA timers freeze during pause period.</div>
+          <div class="fg" style="margin-bottom:10px;"><label>Pause Reason</label>
+            <select><option>Select reason…</option><option>Medical Emergency</option><option>Police Custody</option><option>Natural Disaster</option><option>Military Duty</option><option>Other (specify)</option></select>
+          </div>
+          <div style="font-size:11px;color:var(--g400);margin-bottom:10px;">Maximum pause: 30 days (configurable by admin)</div>
+          <button class="btn btn-s" style="width:100%;">Pause Case</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ct">SCN Timeline</div></div>
+        <div class="cb">
+          <div class="tl">
+            <div class="tli"><div class="tld r"></div><div class="tlt">14 Jun 2026</div><div class="tlx">Last attendance recorded</div></div>
+            <div class="tli"><div class="tld a"></div><div class="tlt">19 Jun 2026</div><div class="tlx">Absconding flag triggered (5-day threshold)</div></div>
+            <div class="tli"><div class="tld k"></div><div class="tlt">21 Jun 2026</div><div class="tlx">SCN issued via email + courier</div></div>
+            <div class="tli" style="padding-bottom:0;"><div class="tld r"></div><div class="tlt">01 Jul 2026</div><div class="tlx" style="color:var(--red);font-weight:700;">Response deadline — 3 days away</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: F&F ═══════ -->
+<div id="v-ff" class="view">
+  <div class="ph">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div><div class="pt">F&amp;F Settlement</div><div class="ps">Priya Sharma · EMP-1042 · LWD: 15 Jul 2026</div></div>
+      <span class="badge ba" style="font-size:13px;padding:6px 14px;">🟡 Preliminary Estimate</span>
+    </div>
+  </div>
+
+  <!-- State Pipeline -->
+  <div style="display:flex;align-items:center;background:var(--white);border-radius:var(--r);border:1.5px solid var(--g100);padding:14px 20px;margin-bottom:22px;">
+    <div style="flex:1;text-align:center;cursor:pointer;"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;">Stage 1</div><div style="font-size:12.5px;font-weight:800;color:var(--amber);margin-top:2px;">🟡 Preliminary</div></div>
+    <div style="color:var(--g300);font-size:20px;padding:0 4px;">›</div>
+    <div style="flex:1;text-align:center;cursor:pointer;opacity:.4;"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;">Stage 2</div><div style="font-size:12.5px;font-weight:800;margin-top:2px;">🔵 Initiated</div></div>
+    <div style="color:var(--g300);font-size:20px;padding:0 4px;">›</div>
+    <div style="flex:1;text-align:center;cursor:pointer;opacity:.4;"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;">Stage 3</div><div style="font-size:12.5px;font-weight:800;margin-top:2px;">🟢 Approved</div></div>
+    <div style="color:var(--g300);font-size:20px;padding:0 4px;">›</div>
+    <div style="flex:1;text-align:center;cursor:pointer;opacity:.4;"><div style="font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.5px;">Stage 4</div><div style="font-size:12.5px;font-weight:800;margin-top:2px;">🔒 Locked</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+    <div>
+      <div class="ig" style="margin-bottom:18px;">
+        <div class="ii"><div class="il">Settlement Month</div><div class="iv">July 2026</div></div>
+        <div class="ii"><div class="il">Date of Joining</div><div class="iv">12 Mar 2022</div></div>
+        <div class="ii"><div class="il">Service Duration</div><div class="iv">4Y 4M 3D</div></div>
+        <div class="ii"><div class="il">Days Worked in Jul</div><div class="iv">15 days</div></div>
+      </div>
+
+      <!-- PAYABLES -->
+      <div class="ffsect"><div class="ffst">💰 Payables</div>
+        <div class="ffl" onclick="toggleFF(this)"><div class="ffln"><span style="color:var(--g400);font-size:11px;">▶</span> Basic Salary (15 days)</div><div class="ffla">₹17,308</div></div>
+        <div class="ffd">Formula: ₹30,000 ÷ 26 working days × 15 days = ₹17,308</div>
+        <div class="ffl" onclick="toggleFF(this)"><div class="ffln"><span style="color:var(--g400);font-size:11px;">▶</span> HRA (15 days)</div><div class="ffla">₹8,654</div></div>
+        <div class="ffd">Formula: ₹15,000 ÷ 26 × 15 days = ₹8,654</div>
+        <div class="ffl" onclick="toggleFF(this)"><div class="ffln"><span style="color:var(--g400);font-size:11px;">▶</span> Leave Encashment (8 EL)</div><div class="ffla">₹18,462</div></div>
+        <div class="ffd">Formula: 8 days × (₹60,000 ÷ 26) = ₹18,462</div>
+        <div class="ffl" onclick="toggleFF(this)"><div class="ffln"><span style="color:var(--g400);font-size:11px;">▶</span> Gratuity</div><div class="ffla">₹55,385</div></div>
+        <div class="ffd">Formula: (Basic ₹30,000 × 15/26 × 4 completed years) = ₹69,230. Capped: ₹55,385. Payment of Gratuity Act, 1972 §4.</div>
+        <div class="ffl"><div class="ffln">Pending Expense Reimbursements</div><div class="ffla">₹4,800</div></div>
+        <div class="ffl" style="border-top:2px solid var(--black);"><div class="ffln" style="font-size:13.5px;font-weight:800;color:var(--black);">Total Payables</div><div class="ffla" style="font-size:15px;color:var(--black);">₹1,04,609</div></div>
+      </div>
+
+      <!-- DEDUCTIONS -->
+      <div class="ffsect"><div class="ffst">📉 Deductions</div>
+        <div class="ffl"><div class="ffln">Outstanding Loan Recovery</div><div class="ffla ded">— ₹10,000</div></div>
+        <div class="ffl" style="border-top:1.5px solid var(--red-l);"><div class="ffln" style="font-weight:700;">Total Deductions</div><div class="ffla ded" style="font-size:14px;">— ₹10,000</div></div>
+      </div>
+
+      <!-- STATUTORY — NEVER COMBINED -->
+      <div class="ffsect"><div class="ffst">🏛 Statutory Deductions</div>
+        <div class="al al-i" style="font-size:11.5px;margin-bottom:8px;"><span>ℹ️</span><div>Each statutory line shown separately. TDS / PF / PT / ESI are NEVER combined into one line. This is a hard platform rule.</div></div>
+        <div class="ffl" onclick="toggleFF(this)"><div class="ffln"><span style="color:var(--blue);font-size:11px;">▶</span> TDS — Income Tax §192</div><div class="ffla">₹0</div></div>
+        <div class="ffd" style="border-left-color:var(--blue-l);">Total income below basic exemption. No TDS applicable. Verified against current slab rates.</div>
+        <div class="ffl"><div class="ffln">PF — Employee Share (12%)</div><div class="ffla ded">— ₹2,077</div></div>
+        <div class="ffl"><div class="ffln">Professional Tax (Maharashtra)</div><div class="ffla ded">— ₹200</div></div>
+        <div class="ffl"><div class="ffln">ESI</div><div class="ffla" style="color:var(--g400);">Not Applicable</div></div>
+      </div>
+
+      <!-- PF INFO -->
+      <div class="ffsect"><div class="ffst">🏦 PF Settlement Info</div>
+        <div style="background:var(--g50);border-radius:var(--rs);padding:14px;font-size:13px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">
+            <div><div style="font-size:10.5px;color:var(--g400);">UAN</div><div style="font-weight:700;">100987654321</div></div>
+            <div><div style="font-size:10.5px;color:var(--g400);">PF Account</div><div style="font-weight:700;">MH/BAN/0012345/001</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--g500);border-top:1px solid var(--g200);padding-top:10px;">Employee submits <strong>Form 19</strong> (PF final settlement) + <strong>Form 10C</strong> (EPS withdrawal) to EPFO after LWD. Phase 2: Direct EPFO API integration planned.</div>
+        </div>
+      </div>
+
+      <!-- NET PAYABLE -->
+      <div class="fftot"><div><div style="font-size:11px;opacity:.55;margin-bottom:1px;">Net Payable to Employee</div><div class="fftl">Priya Sharma · EMP-1042</div></div><div class="ffta">₹92,332</div></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="btn btn-p">Submit for Approval</button>
+        <button class="btn btn-s">📄 Preview PDF</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="ch"><div class="ct">Approval Chain</div></div>
+        <div class="cb" style="padding:12px 14px;">
+          <div style="font-size:12.5px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;"><span>HR Manager</span><span class="badge bgr">Pending</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Finance Manager</span><span class="badge bgr">Pending</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Summary</div></div>
+        <div class="cb" style="padding:14px;">
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--g500);">Payables</span><span style="font-weight:700;color:var(--green);">₹1,04,609</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--g500);">Deductions</span><span style="font-weight:700;color:var(--red);">— ₹10,000</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--g500);">Statutory</span><span style="font-weight:700;color:var(--red);">— ₹2,277</span></div>
+            <div style="border-top:2px solid var(--black);padding-top:9px;display:flex;justify-content:space-between;align-items:baseline;">
+              <span style="font-weight:800;">Net Payable</span>
+              <span style="font-weight:900;font-size:18px;letter-spacing:-.5px;">₹92,332</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: DOCUMENTS ═══════ -->
+<div id="v-docs" class="view">
+  <div class="ph"><div class="pt">Documents</div><div class="ps">Generate, preview, and deliver exit documents</div></div>
+  <div style="display:grid;grid-template-columns:260px 1fr;gap:20px;">
+    <div class="card">
+      <div class="ch"><div class="ct">Document List</div></div>
+      <div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;background:var(--g50);" onclick=""><div class="dic" style="background:#dcfce7;">✅</div><div><div class="din" style="font-size:12px;">Resignation Acceptance</div><div class="dim">Generated · v1.0</div></div></div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;" onclick=""><div class="dic" style="background:#fef3c7;">⏳</div><div><div class="din" style="font-size:12px;">Relieving Letter</div><div class="dim">Pending LWD</div></div></div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;" onclick=""><div class="dic">📄</div><div><div class="din" style="font-size:12px;">Experience Letter</div><div class="dim">Pending F&amp;F</div></div></div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;" onclick=""><div class="dic">📋</div><div><div class="din" style="font-size:12px;">No Dues Certificate</div><div class="dim">2 clearances pending</div></div></div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;" onclick=""><div class="dic">💰</div><div><div class="din" style="font-size:12px;">F&amp;F Statement</div><div class="dim">Pending F&amp;F</div></div></div>
+        <div class="di" style="border:none;border-radius:0;border-bottom:1px solid var(--g50);margin:0;" onclick=""><div class="dic">📝</div><div><div class="din" style="font-size:12px;">Form 16</div><div class="dim">Statutory · Always available</div></div></div>
+        <div class="di" style="border:none;border-radius:0;margin:0;" onclick=""><div class="dic">📜</div><div><div class="din" style="font-size:12px;">Show Cause Notice</div><div class="dim">Absconding only</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch">
+        <div class="ct">Resignation Acceptance Letter</div>
+        <div style="display:flex;gap:7px;"><span class="badge bg">Available</span><span class="badge bgr">v1.0</span><span class="badge bb">Statutory</span></div>
+      </div>
+      <div style="padding:20px;">
+        <div style="background:#1a1a2e;border-radius:var(--rs);padding:20px;font-family:'Courier New',monospace;font-size:12px;line-height:1.85;color:#e2e8f0;margin-bottom:18px;position:relative;overflow-x:auto;">
+          <div style="position:absolute;top:8px;right:12px;font-size:10px;color:#4a5568;letter-spacing:.5px;">LIVE PREVIEW</div>
+          <br>
+          <span style="color:#fbbf24;font-weight:700;">{{organization_name}}</span><br><br>
+          Date: <span style="color:#60a5fa;">{{date}}</span><br><br>
+          To,<br>
+          <span style="color:#fbbf24;">{{employee_name}}</span><br>
+          <span style="color:#fbbf24;">{{designation}}</span> | <span style="color:#fbbf24;">{{department}}</span><br><br>
+          Dear <span style="color:#fbbf24;">{{employee_name}}</span>,<br><br>
+          This is to acknowledge receipt of your resignation letter dated <span style="color:#60a5fa;">{{resignation_date}}</span>.<br><br>
+          Your last working day is confirmed as <span style="color:#f87171;font-weight:700;">{{last_working_day}}</span>.<br><br>
+          We appreciate your valuable contributions during your tenure and wish you the very best in your future endeavours.<br><br>
+          Yours sincerely,<br>
+          <span style="color:#fbbf24;">{{hr_name}}</span><br>
+          Human Resources | <span style="color:#fbbf24;">{{organization_name}}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"><span style="font-size:11.5px;color:var(--g500);">Variables:</span><span class="badge bg">✓ All 7 resolved</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-p">Generate PDF</button>
+          <button class="btn btn-s">📧 Email to Employee</button>
+          <button class="btn btn-s">🔗 Push to Portal</button>
+          <button class="btn btn-g btn-sm" style="margin-left:auto;">Version History</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: ESS ═══════ -->
+<div id="v-ess" class="view">
+  <div class="ph"><div class="pt">Employee Portal Preview</div><div class="ps">Priya Sharma's view · HR sees this to verify the employee experience</div></div>
+  <div class="ess">
+    <div class="essh">
+      <div style="font-size:10.5px;opacity:.45;text-transform:uppercase;letter-spacing:.8px;">Your Exit — Resignation</div>
+      <div style="font-size:17px;font-weight:700;margin-top:3px;">Software Engineer · Engineering</div>
+      <div style="display:flex;align-items:flex-end;gap:14px;margin:14px 0 16px;">
+        <div>
+          <div style="font-size:11px;opacity:.5;">Last working day in</div>
+          <div style="font-size:56px;font-weight:900;letter-spacing:-3px;line-height:1;margin:4px 0;">17</div>
+          <div style="font-size:15px;opacity:.65;">days · 15 July 2026</div>
+        </div>
+        <div style="margin-bottom:4px;padding-left:14px;border-left:1px solid rgba(255,255,255,.15);">
+          <div style="font-size:12px;opacity:.55;margin-bottom:4px;">Approved by</div>
+          <div style="font-size:13px;font-weight:700;">Rahul Verma &amp; Neha Kapoor</div>
+          <div style="font-size:11px;opacity:.45;margin-top:2px;">28 Jun 2026, 11:32 AM</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,.12);padding:4px 11px;border-radius:14px;font-size:11px;">✓ Resignation Acknowledged</span>
+        <span style="background:rgba(255,255,255,.12);padding:4px 11px;border-radius:14px;font-size:11px;">Portal access until 13 Oct 2026</span>
+      </div>
+    </div>
+
+    <!-- My Checklist -->
+    <div class="essc">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-size:14px;font-weight:800;">My Checklist</div><span class="badge ba">2 Remaining</span></div>
+      <div class="cli" style="padding:11px 0;"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Acknowledge Notice Period</div><div style="font-size:11px;color:var(--g400);">Confirmed 28 Jun 2026, 9:45 AM · Permanent record</div></div></div>
+      <div class="cli" style="padding:11px 0;"><div class="cc done"><svg width="9" height="9" fill="none" stroke="white" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Submit Resignation Form</div><div style="font-size:11px;color:var(--g400);">28 Jun 2026</div></div></div>
+      <div class="cli" style="padding:11px 0;"><div class="cc"></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Complete Exit Survey</div><div style="font-size:11px;color:var(--g400);">Due: 14 Jul 2026 · Optional but appreciated</div></div><button class="btn btn-s btn-sm">Take Survey</button></div>
+      <div class="cli" style="padding:11px 0;"><div class="cc"></div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Return MacBook Pro to IT</div><div style="font-size:11px;color:var(--g400);">Contact Vikram Singh (IT) to schedule</div></div></div>
+    </div>
+
+    <!-- F&F -->
+    <div class="essc" onclick="go('ff',document.querySelector('[data-view=ff]'))">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-size:14px;font-weight:800;">My Settlement (F&amp;F)</div><span class="badge ba">Calculating</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div><div style="font-size:11px;color:var(--g400);">Estimated amount</div><div style="font-size:32px;font-weight:900;letter-spacing:-1.5px;margin-top:2px;">₹92,332</div><div style="font-size:11px;color:var(--g400);margin-top:3px;">Subject to final approval</div></div>
+        <div style="text-align:right;"><div style="font-size:11px;color:var(--g400);">Expected payment</div><div style="font-size:13.5px;font-weight:700;margin-top:2px;">~31 Jul 2026</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <div style="text-align:center;padding:10px;background:var(--g50);border-radius:var(--rs);"><div style="font-weight:800;font-size:14px;color:var(--green);">₹1,04,609</div><div style="font-size:11px;color:var(--g500);">Payables</div></div>
+        <div style="text-align:center;padding:10px;background:var(--g50);border-radius:var(--rs);"><div style="font-weight:800;font-size:14px;color:var(--red);">— ₹12,277</div><div style="font-size:11px;color:var(--g500);">Deductions + Tax</div></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--g400);text-align:right;margin-top:8px;">Tap to see full breakdown →</div>
+    </div>
+
+    <!-- Docs -->
+    <div class="essc">
+      <div style="font-size:14px;font-weight:800;margin-bottom:12px;">My Documents</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--g50);border-radius:var(--rs);"><div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span>📄</span>Resignation Acceptance Letter</div><button class="btn btn-p btn-sm">Download</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--g50);border-radius:var(--rs);opacity:.45;"><div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span>📄</span>Relieving Letter</div><span style="font-size:11px;color:var(--g400);">Available on LWD</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--g50);border-radius:var(--rs);opacity:.45;"><div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span>📄</span>Experience Letter</div><span style="font-size:11px;color:var(--g400);">After F&amp;F</span></div>
+      </div>
+      <div class="al al-i" style="margin-top:12px;font-size:11.5px;">📌 Relieving Letter, Experience Letter, F&amp;F Statement &amp; Form 16 are always available to you — they can never be blocked, even if survey is incomplete.</div>
+    </div>
+
+    <div style="background:var(--g100);border-radius:var(--rs);padding:12px 14px;text-align:center;font-size:11.5px;color:var(--g500);">🔓 Your portal becomes read-only after 15 Jul 2026 · Access expires 13 Oct 2026 (90 days)</div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: REPORTS ═══════ -->
+<div id="v-rep" class="view">
+  <div class="ph"><div class="pt">Reports &amp; Analytics</div><div class="ps">Attrition insights · Exit trends · Compliance overview</div></div>
+
+  <div class="tabs" id="rep-tabs">
+    <div class="tab on" onclick="repTab('ex',this)">Executive Dashboard</div>
+    <div class="tab" onclick="repTab('op',this)">Operational</div>
+    <div class="tab" onclick="repTab('co',this)">Compliance</div>
+    <div class="tab" onclick="repTab('ab',this)">Absconding</div>
+  </div>
+
+  <div id="rt-ex" class="tc on">
+    <div class="mg" style="grid-template-columns:repeat(4,1fr);">
+      <div class="mt red"><div class="ml">Attrition MTD</div><div class="mv">3.2%</div><div class="mc">↑ Above 3% target</div></div>
+      <div class="mt grn"><div class="ml">F&amp;F On-Time</div><div class="mv">82%</div><div class="mc">Target: 95%</div></div>
+      <div class="mt blue"><div class="ml">Voluntary Exits</div><div class="mv">14</div><div class="mc">78% of all exits</div></div>
+      <div class="mt org"><div class="ml">Avg F&amp;F Days</div><div class="mv">28</div><div class="mc">Target: &lt; 30 days</div></div>
+    </div>
+    <div class="c2">
+      <div class="card">
+        <div class="ch"><div class="ct">Monthly Attrition Trend</div><button class="btn btn-s btn-sm">Export</button></div>
+        <div class="cb">
+          <div class="barwrap">
+            <div class="barcol"><div class="bar" style="height:38%;background:var(--blue);"></div><div class="barl">Jan</div></div>
+            <div class="barcol"><div class="bar" style="height:52%;background:var(--blue);"></div><div class="barl">Feb</div></div>
+            <div class="barcol"><div class="bar" style="height:32%;background:var(--blue);"></div><div class="barl">Mar</div></div>
+            <div class="barcol"><div class="bar" style="height:68%;background:var(--amber);"></div><div class="barl">Apr</div></div>
+            <div class="barcol"><div class="bar" style="height:57%;background:var(--amber);"></div><div class="barl">May</div></div>
+            <div class="barcol"><div class="bar" style="height:93%;background:var(--red);border-radius:3px 3px 0 0;"></div><div class="barl" style="font-weight:800;color:var(--g700);">Jun</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--g400);text-align:center;margin-top:8px;">June highest — Engineering &amp; Sales most affected</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Exit Reasons</div></div>
+        <div class="cb">
+          <div class="donut-wrap">
+            <div class="donut"></div>
+            <div class="dleg">
+              <div class="dli"><div class="dld" style="background:var(--green);"></div>Resignation (60%)</div>
+              <div class="dli"><div class="dld" style="background:var(--red);"></div>Termination (23%)</div>
+              <div class="dli"><div class="dld" style="background:var(--amber);"></div>Other (17%)</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>Better Compensation</span><strong>38%</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>Career Growth</span><strong>24%</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>Work-Life Balance</span><strong>18%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0;">
+      <div class="ch"><div class="ct">Department Attrition Heatmap</div><span style="font-size:11px;color:var(--g400);">Colour intensity = exit count</span></div>
+      <div class="cb">
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;">
+          <div style="background:#fee2e2;padding:14px;border-radius:var(--rs);text-align:center;cursor:pointer;"><div style="font-size:22px;font-weight:900;color:var(--red);">7</div><div style="font-size:11px;color:var(--g600);margin-top:2px;">Engineering</div></div>
+          <div style="background:#fed7aa;padding:14px;border-radius:var(--rs);text-align:center;cursor:pointer;"><div style="font-size:22px;font-weight:900;color:#ea580c;">4</div><div style="font-size:11px;color:var(--g600);margin-top:2px;">Sales</div></div>
+          <div style="background:#fef3c7;padding:14px;border-radius:var(--rs);text-align:center;cursor:pointer;"><div style="font-size:22px;font-weight:900;color:var(--amber);">3</div><div style="font-size:11px;color:var(--g600);margin-top:2px;">Product</div></div>
+          <div style="background:var(--green-l);padding:14px;border-radius:var(--rs);text-align:center;cursor:pointer;"><div style="font-size:22px;font-weight:900;color:var(--green);">2</div><div style="font-size:11px;color:var(--g600);margin-top:2px;">HR</div></div>
+          <div style="background:var(--green-l);padding:14px;border-radius:var(--rs);text-align:center;cursor:pointer;"><div style="font-size:22px;font-weight:900;color:var(--green);">1</div><div style="font-size:11px;color:var(--g600);margin-top:2px;">Finance</div></div>
+          <div style="background:var(--g100);padding:14px;border-radius:var(--rs);text-align:center;cursor:pointer;"><div style="font-size:22px;font-weight:900;color:var(--g400);">0</div><div style="font-size:11px;color:var(--g600);margin-top:2px;">Operations</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rt-op" class="tc">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">Active Exits Report</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">All exits in progress with task &amp; clearance status</div></div><button class="btn btn-s btn-sm">Export Excel</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">F&amp;F Pending Report</div><div style="font-size:12px;color:var(--red);margin-top:2px;">⚠ 2 F&amp;Fs overdue — exceeded 30 days from LWD</div></div><button class="btn btn-d btn-sm">View Critical</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">Asset Recovery Report</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Return status across all exits</div></div><button class="btn btn-s btn-sm">Export Excel</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">SLA Breach Report</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Tasks and clearances beyond SLA</div></div><button class="btn btn-s btn-sm">Export Excel</button></div></div>
+    </div>
+  </div>
+
+  <div id="rt-co" class="tc">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">Gratuity Liability Report</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Legal basis: Payment of Gratuity Act, 1972</div></div><button class="btn btn-s btn-sm">Export PDF</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">F&amp;F TDS Report</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Legal basis: Income Tax Act §192</div></div><button class="btn btn-s btn-sm">Export PDF</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">PF Withdrawal Report</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Legal basis: EPF &amp; MP Act, 1952</div></div><button class="btn btn-s btn-sm">Export PDF</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">Blacklist Register</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">All blacklisted employees with reasons and dates</div></div><button class="btn btn-s btn-sm">Export PDF</button></div></div>
+      <div class="card" style="cursor:pointer;"><div style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13.5px;font-weight:800;">7-Year Audit Archive</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Immutable records per India labour law retention</div></div><button class="btn btn-s btn-sm">Search Archive</button></div></div>
+    </div>
+  </div>
+
+  <div id="rt-ab" class="tc">
+    <div class="mg" style="grid-template-columns:repeat(4,1fr);">
+      <div class="mt red"><div class="ml">Active Cases</div><div class="mv">2</div></div>
+      <div class="mt org"><div class="ml">SCN Response Rate</div><div class="mv">60%</div></div>
+      <div class="mt grn"><div class="ml">Returned to Work</div><div class="mv">4</div><div class="mc">This quarter</div></div>
+      <div class="mt blk"><div class="ml">Terminated</div><div class="mv">3</div><div class="mc">This quarter</div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Active Absconding Cases</div><button class="btn btn-s btn-sm">Export</button></div>
+      <div class="tw"><table>
+        <thead><tr><th>Employee</th><th>Days Absent</th><th>SCN Status</th><th>Response By</th><th>Legal Risk</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr onclick="go('absc',document.querySelector('[data-view=absc]'))"><td><div class="ec"><div class="ea" style="background:#fce7f3;color:#db2777;">AM</div><div class="ei"><div class="en">Arun Mishra</div><div class="eid">EMP-0654 · Operations</div></div></div></td><td><strong style="color:var(--red);">14 days</strong></td><td><span class="badge br">SCN Issued</span></td><td style="color:var(--red);font-weight:700;">01 Jul 2026</td><td><span style="background:var(--red);color:white;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:800;">HIGH</span></td><td><button class="btn btn-s btn-sm">View Case</button></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VIEW: CONFIGURATION ═══════ -->
+<div id="v-cfg" class="view">
+  <div class="ph"><div class="pt">Configuration</div><div class="ps">All settings self-service. No vendor dependency. Changes take effect immediately.</div></div>
+
+  <div class="tabs" id="cfg-tabs">
+    <div class="tab on" onclick="cfgTab('ft',this)">Feature Toggles</div>
+    <div class="tab" onclick="cfgTab('wf',this)">Workflows</div>
+    <div class="tab" onclick="cfgTab('ff',this)">F&amp;F Rules</div>
+    <div class="tab" onclick="cfgTab('nt',this)">Notifications</div>
+    <div class="tab" onclick="cfgTab('ap',this)">Absconding Policy</div>
+    <div class="tab" onclick="cfgTab('dt',this)">Document Templates</div>
+  </div>
+
+  <div id="ct-ft" class="tc on">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="ch"><div class="ct">Feature Toggles</div></div>
+      <div class="cb">
+        <div class="setr"><div class="setrl"><div class="setl">Employee Self-Resignation via Portal</div><div class="setd">Allow employees to submit resignation from self-service portal</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr"><div class="setrl"><div class="setl">Notice Period Buyout</div><div class="setd">Allow employees to pay in lieu of notice and exit early</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr"><div class="setrl"><div class="setl">Notice Period Extension (Leave During Notice)</div><div class="setd">Automatically extend LWD when employee takes leave during notice</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr"><div class="setrl"><div class="setl">Withdrawal of Resignation</div><div class="setd">Allow employees to withdraw resignation within configured window</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr"><div class="setrl"><div class="setl">Absconding Case Management</div><div class="setd">SCN generation, evidence vault, case timeline, legal risk badge</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr"><div class="setrl"><div class="setl">Confidential Exit Flag</div><div class="setd">Allow HR to restrict exit visibility by role</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr"><div class="setrl"><div class="setl">Clearance Override</div><div class="setd">HR can override pending clearances with mandatory reason (audit logged)</div></div><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></div>
+        <div class="setr" style="border-bottom:none;"><div class="setrl"><div class="setl">Bulk Exit (CSV Upload for Layoffs)</div><div class="setd">Initiate multiple exits at once for restructuring events</div></div><label class="ts"><input type="checkbox"><span class="tsl"></span></label></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="ct">🔒 Immutable System Rules</div><span class="badge br">Cannot be changed by any user</span></div>
+      <div class="cb">
+        <div class="setr"><div class="setrl"><div class="setl">Audit Trail Retention Period</div><div class="setd">Locked per Income Tax Act + Indian Labour Laws</div></div><span class="badge bgr">7 Years — Locked</span></div>
+        <div class="setr"><div class="setrl"><div class="setl">Gratuity Forfeiture for Absconding</div><div class="setd">Payment of Gratuity Act, 1972 §4(6). Absconding alone does not permit forfeiture.</div></div><span class="badge br">Hard Block</span></div>
+        <div class="setr" style="border-bottom:none;"><div class="setrl"><div class="setl">Human Approval for Termination</div><div class="setd">No termination executes without manual human approval. CEO-level decision.</div></div><span class="badge br">Hard Block</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ct-wf" class="tc">
+    <div class="card"><div class="ch"><div class="ct">Approval Workflows</div><button class="btn btn-s btn-sm">+ New Workflow</button></div>
+      <div class="cb">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;">Resignation Approval Workflow</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--g50);border-radius:var(--rs);"><div style="background:var(--black);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">1</div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">Reporting Manager</div><div style="font-size:11px;color:var(--g400);">Sequential · SLA: 2 days · Escalate to HR Head</div></div><button class="btn btn-g btn-sm">Edit</button></div>
+          <div style="border-left:2px solid var(--g200);margin-left:11px;height:10px;"></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--g50);border-radius:var(--rs);"><div style="background:var(--black);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">2</div><div style="flex:1;"><div style="font-size:13px;font-weight:700;">HR Manager</div><div style="font-size:11px;color:var(--g400);">Sequential · SLA: 2 days · Auto-approve option</div></div><button class="btn btn-g btn-sm">Edit</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ct-ff" class="tc">
+    <div class="card"><div class="ch"><div class="ct">F&amp;F Calculation Rules</div></div><div class="cb">
+      <div class="fg3">
+        <div class="fg"><label>Gratuity Min. Service (Years)</label><input type="number" value="4"></div>
+        <div class="fg"><label>Gratuity Min. Service (Days)</label><input type="number" value="240"></div>
+        <div class="fg"><label>Gratuity Multiplier</label><input type="number" value="15"></div>
+        <div class="fg"><label>Gratuity Divisor</label><input type="number" value="26"></div>
+        <div class="fg"><label>Notice Pay Basis</label><select><option value="26" selected>26 Working Days</option><option value="30">30 Calendar Days</option></select></div>
+        <div class="fg"><label>Leave Encashment Basis</label><select><option value="26" selected>26 Working Days</option><option value="30">30 Calendar Days</option></select></div>
+      </div>
+      <button class="btn btn-p" style="margin-top:12px;">Save F&amp;F Rules</button>
+    </div></div>
+  </div>
+
+  <div id="ct-nt" class="tc">
+    <div class="card"><div class="ch"><div class="ct">Notification Matrix — Per Event × Per Channel</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Event</th><th>Email</th><th>SMS</th><th>WhatsApp</th><th>In-App</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Resignation Submitted</strong></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox"><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox"><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td></tr>
+          <tr><td><strong>Resignation Approved</strong></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox"><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td></tr>
+          <tr><td><strong>F&amp;F Approved</strong></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td></tr>
+          <tr><td><strong>SCN Issued</strong></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox"><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td></tr>
+          <tr><td><strong>SLA Breached</strong></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox"><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox"><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td></tr>
+          <tr><td><strong>LWD Approaching (3 days)</strong></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td><td><label class="ts"><input type="checkbox" checked><span class="tsl"></span></label></td></tr>
+        </tbody>
+      </table></div>
+      <div style="padding:14px 18px;border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:13px;font-weight:700;">WhatsApp API</div><div style="font-size:11.5px;color:var(--g400);margin-top:1px;">Vendor-agnostic — configure your own WhatsApp Business API key</div></div><button class="btn btn-s btn-sm">Configure API Key</button></div>
+    </div>
+  </div>
+
+  <div id="ct-ap" class="tc">
+    <div class="card"><div class="ch"><div class="ct">Absconding Policies</div><button class="btn btn-p btn-sm">+ New Policy</button></div>
+      <div>
+        <div style="padding:14px 18px;border-bottom:1px solid var(--g50);display:flex;align-items:flex-start;justify-content:space-between;">
+          <div><div style="font-size:13.5px;font-weight:800;">Standard Employee Policy</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">All Employees · Continuous absence · 5-day trigger</div><div style="font-size:11px;color:var(--g500);margin-top:5px;background:var(--g50);padding:3px 8px;border-radius:4px;display:inline-block;">Standing Order: "Certified Standing Order — Clause 14(b)"</div></div>
+          <div style="display:flex;gap:6px;"><span class="badge bg">Active</span><button class="btn btn-s btn-sm">Edit</button></div>
+        </div>
+        <div style="padding:14px 18px;display:flex;align-items:flex-start;justify-content:space-between;">
+          <div><div style="font-size:13.5px;font-weight:800;">Factory Worker Policy</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Grade: Worker · Shift-based absence · 3-shift trigger</div></div>
+          <div style="display:flex;gap:6px;"><span class="badge bg">Active</span><button class="btn btn-s btn-sm">Edit</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ct-dt" class="tc">
+    <div class="card"><div class="ch"><div class="ct">Document Templates</div><button class="btn btn-p btn-sm">+ New Template</button></div>
+      <div class="tw"><table>
+        <thead><tr><th>Template</th><th>Type</th><th>Auto-Trigger On</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Resignation Acceptance Letter</strong></td><td>Statutory</td><td>HR Approval</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+          <tr><td><strong>Relieving Letter</strong></td><td>Statutory</td><td>LWD</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+          <tr><td><strong>Experience Letter</strong></td><td>Statutory</td><td>F&amp;F Lock</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+          <tr><td><strong>No Dues Certificate</strong></td><td>Statutory</td><td>All Clearances</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+          <tr><td><strong>Show Cause Notice (SCN)</strong></td><td>Legal</td><td>Absconding Flag</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+          <tr><td><strong>Termination Letter</strong></td><td>Formal</td><td>HR Initiation</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+          <tr><td><strong>F&amp;F Settlement Statement</strong></td><td>Statutory</td><td>F&amp;F Lock</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-sm">Edit</button></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ═══════════ MODALS ═══════════ -->
+<div id="m-suc" class="mo" onclick="if(event.target===this)closeM('suc')">
+  <div class="md">
+    <div class="mdh"><div class="mdt">Exit Initiated</div><button class="mdc" onclick="closeM('suc')">✕</button></div>
+    <div class="mdb">
+      <div style="text-align:center;padding:14px 0;">
+        <div style="font-size:44px;margin-bottom:10px;">✅</div>
+        <div style="font-size:15px;font-weight:800;color:var(--black);">Resignation submitted for approval</div>
+        <div style="font-size:12.5px;color:var(--g500);margin-top:5px;">Exit ID: EXIT-2026-00089</div>
+        <div style="margin:18px 0;padding:12px;background:var(--g50);border-radius:var(--rs);font-size:12.5px;color:var(--g700);text-align:left;"><strong>Next:</strong> Reporting Manager (Rahul Verma) has been notified and has 2 days to approve.</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-p" style="flex:1;" onclick="closeM('suc');go('rec',document.querySelector('[data-view=rec]'))">View Exit Record →</button>
+        <button class="btn btn-s" onclick="closeM('suc');go('dash',document.querySelector('[data-view=dash]'))">Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="m-appr" class="mo" onclick="if(event.target===this)closeM('appr')">
+  <div class="md">
+    <div class="mdh"><div class="mdt">Confirm Action</div><button class="mdc" onclick="closeM('appr')">✕</button></div>
+    <div class="mdb">
+      <div class="fg" style="margin-bottom:16px;"><label>Comments / Reason <span class="req">*</span></label><textarea placeholder="Add your comments here…"></textarea></div>
+      <div style="display:flex;gap:8px;"><button class="btn btn-p" style="flex:1;" onclick="closeM('appr')">Confirm</button><button class="btn btn-s" onclick="closeM('appr')">Cancel</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="m-evd" class="mo" onclick="if(event.target===this)closeM('evd')">
+  <div class="md">
+    <div class="mdh"><div class="mdt">Upload to Evidence Vault</div><button class="mdc" onclick="closeM('evd')">✕</button></div>
+    <div class="mdb">
+      <div class="al al-e" style="margin-bottom:14px;"><span>🔒</span><div><strong>Append-Only</strong>Once uploaded, evidence cannot be deleted or modified by any user — including System Admin.</div></div>
+      <div class="fg" style="margin-bottom:12px;"><label>Evidence Type <span class="req">*</span></label>
+        <select><option>Select type…</option><option>CCTV Footage</option><option>Biometric Log</option><option>Gate Register</option><option>Email Thread (PDF)</option><option>WhatsApp Screenshot</option><option>Security Report</option><option>Medical Certificate</option><option>Other</option></select>
+      </div>
+      <div class="fg" style="margin-bottom:16px;"><label>File <span class="req">*</span></label><input type="file"></div>
+      <button class="btn btn-p" style="width:100%;" onclick="closeM('evd')">Upload to Vault</button>
+    </div>
+  </div>
+</div>
+
+<div id="m-ovr" class="mo" onclick="if(event.target===this)closeM('ovr')">
+  <div class="md">
+    <div class="mdh"><div class="mdt">Override Clearance</div><button class="mdc" onclick="closeM('ovr')">✕</button></div>
+    <div class="mdb">
+      <div class="al al-w" style="margin-bottom:14px;"><span>⚠️</span><div>You are overriding the Finance clearance for Priya Sharma. This action will be permanently recorded in the audit trail.</div></div>
+      <div class="fg" style="margin-bottom:16px;"><label>Reason for Override <span class="req">*</span></label><textarea placeholder="Mandatory — explain why Finance clearance is being overridden…"></textarea></div>
+      <div style="display:flex;gap:8px;"><button class="btn btn-d" onclick="closeM('ovr')">Override Clearance</button><button class="btn btn-s" onclick="closeM('ovr')">Cancel</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+const breadcrumbs={dash:'Offboarding Dashboard',init:'Initiate Exit',rec:'Exit Record — Priya Sharma',appr:'Pending Approvals',tasks:'Task Management',clear:'Clearance Status',assets:'Asset Recovery',absc:'Absconding Cases',ff:'F&F Settlement',docs:'Document Generation',ess:'Employee Portal Preview',rep:'Reports & Analytics',cfg:'Configuration'};
+
+function go(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  const v=document.getElementById('v-'+id);
+  if(v) v.classList.add('on');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  if(el) el.classList.add('on');
+  else{const n=document.querySelector('[data-view='+id+']');if(n)n.classList.add('on');}
+  document.getElementById('bca').textContent=breadcrumbs[id]||id;
+  window.scrollTo(0,0);
+}
+
+// ── EXIT RECORD TABS ──
+const etMap={ov:'ov',np:'np',tsk:'tsk',clr:'clr',ast:'ast',ei:'ei',fff:'fff',dcs:'dcs',aud:'aud'};
+function exitTab(id,el){
+  document.querySelectorAll('[id^="et-"]').forEach(t=>t.classList.remove('on'));
+  const t=document.getElementById('et-'+id);
+  if(t) t.classList.add('on');
+  document.querySelectorAll('#v-rec .tab').forEach(tab=>tab.classList.remove('on'));
+  if(el&&typeof el!=='number') el.classList.add('on');
+}
+
+// ── REPORT TABS ──
+function repTab(id,el){
+  document.querySelectorAll('[id^="rt-"]').forEach(t=>t.classList.remove('on'));
+  const t=document.getElementById('rt-'+id);if(t)t.classList.add('on');
+  document.querySelectorAll('#v-rep .tab').forEach(tab=>tab.classList.remove('on'));
+  if(el)el.classList.add('on');
+}
+
+// ── CONFIG TABS ──
+function cfgTab(id,el){
+  document.querySelectorAll('[id^="ct-"]').forEach(t=>t.classList.remove('on'));
+  const t=document.getElementById('ct-'+id);if(t)t.classList.add('on');
+  document.querySelectorAll('#v-cfg .tab').forEach(tab=>tab.classList.remove('on'));
+  if(el)el.classList.add('on');
+}
+
+// ── TOGGLE OPTIONS ──
+function selTog(el){
+  el.closest('.tog').querySelectorAll('.tgo').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ── MODALS ──
+function openM(id){document.getElementById('m-'+id).classList.add('on');}
+function closeM(id){document.getElementById('m-'+id).classList.remove('on');}
+
+// ── F&F DRILL DOWN ──
+function toggleFF(el){
+  const nx=el.nextElementSibling;
+  if(nx&&nx.classList.contains('ffd')){
+    nx.style.display=nx.style.display==='none'||!nx.style.display?'block':'none';
+  }
+}
+
+// ── FILTER CHIPS ──
+document.querySelectorAll('.fc').forEach(fc=>{
+  fc.addEventListener('click',function(){
+    const siblings=this.parentElement.querySelectorAll('.fc');
+    siblings.forEach(s=>s.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+// ── TAB CLICKS (Exit Record) ──
+document.querySelectorAll('#v-rec .tab').forEach((tab,i)=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('#v-rec .tab').forEach(t=>t.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
